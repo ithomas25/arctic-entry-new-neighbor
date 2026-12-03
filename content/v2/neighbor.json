@@ -1,0 +1,1900 @@
+{
+ "room": {
+  "W": 8,
+  "D": 10,
+  "H": 8,
+  "minFt": 4,
+  "maxFt": 20,
+  "snapFt": 0.5,
+  "pathWidthFt": 2.5,
+  "headFt": 6.5
+ },
+ "doors": {
+  "exterior": {
+   "width": 3,
+   "height": 7,
+   "label": "Outside door"
+  },
+  "interior": {
+   "width": 2.5,
+   "height": 7,
+   "label": "Door into the house"
+  }
+ },
+ "window": {
+  "width": 2,
+  "sill": 3,
+  "height": 3,
+  "max": 4
+ },
+ "sizes": {
+  "S": {
+   "w": 1,
+   "d": 1,
+   "h": 1
+  },
+  "M": {
+   "w": 2,
+   "d": 1.5,
+   "h": 1.5
+  },
+  "L": {
+   "w": 3,
+   "d": 2,
+   "h": 2
+  },
+  "XL": {
+   "w": 4,
+   "d": 3,
+   "h": 3
+  }
+ },
+ "points": {
+  "goalMet": 3,
+  "efficiencyMax": 10,
+  "stormDoor": 3,
+  "sideDoor": 1
+ },
+ "categories": {
+  "clothing": {
+   "label": "Clothing and boots",
+   "color": "#8DB4E2",
+   "icon": "∩"
+  },
+  "food": {
+   "label": "Food and freezer",
+   "color": "#F0B87A",
+   "icon": "❄"
+  },
+  "harvest": {
+   "label": "Harvest gear",
+   "color": "#E8C547",
+   "icon": "△"
+  },
+  "tools": {
+   "label": "Tools and machines",
+   "color": "#A9A9C9",
+   "icon": "⚒︎"
+  },
+  "household": {
+   "label": "Water, fuel and waste",
+   "color": "#9CCFC4",
+   "icon": "◇"
+  },
+  "play": {
+   "label": "Sport and play",
+   "color": "#E79AB4",
+   "icon": "☆"
+  },
+  "community": {
+   "label": "Hosting and sharing",
+   "color": "#9FCB8E",
+   "icon": "○"
+  },
+  "craft": {
+   "label": "Craft",
+   "color": "#C9A27E",
+   "icon": "✂︎"
+  }
+ },
+ "goals": [
+  {
+   "id": "dry_gear",
+   "name": "Dry boots and wet gear",
+   "blurb": "Snow melts off everything that comes inside. Give boots, parkas and gloves a place to drip and dry.",
+   "category": "clothing",
+   "items": [
+    "boots",
+    "boot_tray",
+    "parka",
+    "rain_gear",
+    "gloves_bin"
+   ]
+  },
+  {
+   "id": "keep_frozen",
+   "name": "Keep the harvest frozen",
+   "blurb": "The entry is the coldest room in the house. Meat and fish keep there all winter when they have a freezer or a cold spot.",
+   "category": "food",
+   "items": [
+    "meat_quarters",
+    "frozen_caribou",
+    "fish_tote",
+    "frozen_fish",
+    "frozen_birds",
+    "frozen_berries",
+    "frozen_groceries"
+   ]
+  },
+  {
+   "id": "out_fast",
+   "name": "Get out the door fast",
+   "blurb": "At 40 below you want coat, boots, shovel, light and the truck's heater cord all within reach.",
+   "category": "clothing",
+   "items": [
+    "parka",
+    "boots",
+    "snow_shovel",
+    "headlamps",
+    "cords",
+    "gloves_bin"
+   ]
+  },
+  {
+   "id": "host",
+   "name": "Host neighbors and visitors",
+   "blurb": "Visitors take boots off in the entry. A bench, extra hooks and a spot for guests' boots make people welcome.",
+   "category": "community",
+   "items": [
+    "guest_bench",
+    "guest_boot_tray",
+    "coat_hooks",
+    "folding_chairs"
+   ]
+  },
+  {
+   "id": "ice_fish",
+   "name": "Learn to fish through the ice",
+   "blurb": "Auger, nets, waders and a tote for the catch: gear that comes in wet and cold.",
+   "category": "harvest",
+   "items": [
+    "ice_auger",
+    "nets",
+    "waders",
+    "fish_tote"
+   ]
+  },
+  {
+   "id": "hunt",
+   "name": "Hunt with the community",
+   "blurb": "A hunting parka, rifle case, knives and saw, game bags and a sled to haul meat home.",
+   "category": "harvest",
+   "items": [
+    "hunting_gear",
+    "rifle_case",
+    "ulu_knives",
+    "meat_saw",
+    "game_bags",
+    "sled"
+   ]
+  },
+  {
+   "id": "berries",
+   "name": "Pick berries and gather greens",
+   "blurb": "Buckets, a berry picker and a gathering bag, and a cool shelf for fresh greens.",
+   "category": "harvest",
+   "items": [
+    "berry_bucket",
+    "berry_picker",
+    "gathering_bag",
+    "fresh_greens"
+   ]
+  },
+  {
+   "id": "put_up",
+   "name": "Put up food for winter",
+   "blurb": "Dried fish and meat, jars, oil and a vacuum sealer: food that needs a cool place that doesn't freeze.",
+   "category": "food",
+   "items": [
+    "dried_food",
+    "dried_salmon",
+    "jars",
+    "canning_jars",
+    "oil_containers",
+    "vacuum_sealer",
+    "smoking_supplies"
+   ]
+  },
+  {
+   "id": "share",
+   "name": "Share with the community",
+   "blurb": "A sharing box by the door for food and things to pass on.",
+   "category": "community",
+   "items": [
+    "sharing_box",
+    "dried_food",
+    "jars"
+   ]
+  },
+  {
+   "id": "machines",
+   "name": "Keep the machines running",
+   "blurb": "Tools, spare parts, fuel and a chainsaw for the snowmachine and the woodpile.",
+   "category": "tools",
+   "items": [
+    "tool_rack",
+    "snowmachine_parts",
+    "chainsaw",
+    "fuel_can",
+    "parts_bins"
+   ]
+  },
+  {
+   "id": "water_waste",
+   "name": "Keep water and waste in order",
+   "blurb": "Water jugs that mustn't freeze, garbage and a honey bucket that should stay away from food.",
+   "category": "household",
+   "items": [
+    "water_jug",
+    "garbage",
+    "honey_bucket",
+    "recycling"
+   ]
+  },
+  {
+   "id": "play",
+   "name": "Play outside all winter",
+   "blurb": "Skis, skates, snowshoes and a fat bike: winter is long, so enjoy it.",
+   "category": "play",
+   "items": [
+    "skis",
+    "skates",
+    "snowshoes",
+    "fat_bike",
+    "sports_bag"
+   ]
+  },
+  {
+   "id": "craft",
+   "name": "Sew and carve through the long nights",
+   "blurb": "A sewing station, beads, carving tools and a lamp. Hides dry somewhere cool.",
+   "category": "craft",
+   "items": [
+    "sewing_station",
+    "beading",
+    "carving_tools",
+    "task_lamp",
+    "hides"
+   ]
+  },
+  {
+   "id": "wood",
+   "name": "Heat with wood",
+   "blurb": "Firewood stays dry and handy, with the chainsaw and shovel nearby.",
+   "category": "household",
+   "items": [
+    "firewood",
+    "chainsaw",
+    "snow_shovel"
+   ]
+  },
+  {
+   "id": "stock_up",
+   "name": "Stock up before freeze-up",
+   "category": "food",
+   "blurb": "Groceries come in by barge or plane a few times a year. Bulk bags, cases and boxes need a dry, cool place that won't freeze the cans.",
+   "items": [
+    "flour_bags",
+    "rice_bags",
+    "canned_cases",
+    "pilot_bread",
+    "boxed_goods",
+    "drink_cases"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "boot_tray",
+   "name": "Boot tray",
+   "dims": {
+    "w": 2.5,
+    "d": 1.5,
+    "h": 0.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "clothing"
+  },
+  {
+   "id": "boots",
+   "name": "Boots (pair)",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Wet",
+    "Boots"
+   ],
+   "count": 4,
+   "home": "inside",
+   "category": "clothing"
+  },
+  {
+   "id": "parka",
+   "name": "Parka",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 3.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet",
+    "Hook"
+   ],
+   "count": 2,
+   "home": "inside",
+   "category": "clothing"
+  },
+  {
+   "id": "rain_gear",
+   "name": "Rain gear",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 3
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet",
+    "Hook"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "clothing"
+  },
+  {
+   "id": "gloves_bin",
+   "name": "Gloves and hats bin",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "clothing"
+  },
+  {
+   "id": "water_jug",
+   "name": "Water jug",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1.5
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ],
+   "tags": [
+    "NoFreeze",
+    "Water"
+   ],
+   "count": 2,
+   "art": "art/jerrycan.svg",
+   "home": "inside",
+   "category": "household"
+  },
+  {
+   "id": "snowshoes",
+   "name": "Snowshoes",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 2.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "play"
+  },
+  {
+   "id": "snow_shovel",
+   "name": "Snow shovel",
+   "dims": {
+    "w": 1.5,
+    "d": 0.5,
+    "h": 4.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "tools"
+  },
+  {
+   "id": "broom",
+   "name": "Broom",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 4.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "household"
+  },
+  {
+   "id": "garbage",
+   "name": "Garbage",
+   "dims": {
+    "w": 1.5,
+    "d": 1.5,
+    "h": 2.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Waste"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "household"
+  },
+  {
+   "id": "honey_bucket",
+   "name": "Honey bucket",
+   "dims": {
+    "w": 1.5,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Waste"
+   ],
+   "count": 1,
+   "art": "art/bucket.svg",
+   "home": "inside",
+   "category": "household"
+  },
+  {
+   "id": "ulu_knives",
+   "name": "Ulu and knives",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "harvest"
+  },
+  {
+   "id": "game_bags",
+   "name": "Game and fish bags",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 1.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "harvest"
+  },
+  {
+   "id": "cooler",
+   "name": "Cooler",
+   "dims": {
+    "w": 2.5,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "art": "art/tote.svg",
+   "home": "outside",
+   "category": "food"
+  },
+  {
+   "id": "meat_quarters",
+   "name": "Caribou or moose quarters",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 3
+   },
+   "placements": [
+    "floor",
+    "overhead",
+    "container"
+   ],
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 2,
+   "home": "outside",
+   "category": "food"
+  },
+  {
+   "id": "sled",
+   "name": "Sled",
+   "dims": {
+    "w": 2.5,
+    "d": 6,
+    "h": 1.5
+   },
+   "placements": [
+    "floor",
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "harvest"
+  },
+  {
+   "id": "hunting_gear",
+   "name": "Hunting parka and gear",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 3.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet",
+    "Hook"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "harvest"
+  },
+  {
+   "id": "meat_saw",
+   "name": "Meat saw",
+   "dims": {
+    "w": 1.5,
+    "d": 0.5,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf",
+    "wall"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "harvest"
+  },
+  {
+   "id": "rifle_case",
+   "name": "Rifle case",
+   "dims": {
+    "w": 4,
+    "d": 0.5,
+    "h": 1
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "harvest"
+  },
+  {
+   "id": "fish_tote",
+   "name": "Fish tote",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor",
+    "container"
+   ],
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 2,
+   "art": "art/tote.svg",
+   "home": "outside",
+   "category": "food"
+  },
+  {
+   "id": "nets",
+   "name": "Nets",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 2
+   },
+   "placements": [
+    "wall",
+    "overhead"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "harvest"
+  },
+  {
+   "id": "waders",
+   "name": "Waders",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 4
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet",
+    "Hook"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "harvest"
+  },
+  {
+   "id": "ice_auger",
+   "name": "Ice auger",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 4.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "harvest"
+  },
+  {
+   "id": "berry_bucket",
+   "name": "Berry bucket",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf",
+    "container"
+   ],
+   "tags": [
+    "Food"
+   ],
+   "count": 3,
+   "art": "art/bucket.svg",
+   "home": "inside",
+   "category": "harvest"
+  },
+  {
+   "id": "berry_picker",
+   "name": "Berry picker",
+   "dims": {
+    "w": 0.5,
+    "d": 0.5,
+    "h": 0.5
+   },
+   "placements": [
+    "wall",
+    "shelf"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "harvest"
+  },
+  {
+   "id": "gathering_bag",
+   "name": "Gathering bag",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 1.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "harvest"
+  },
+  {
+   "id": "fresh_greens",
+   "name": "Fresh greens",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Food",
+    "NoFreeze"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "id": "firewood",
+   "name": "Firewood bundle",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "household"
+  },
+  {
+   "id": "dried_food",
+   "name": "Dried fish and meat",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "id": "jars",
+   "name": "Jarred and canned food",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Food",
+    "NoFreeze"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "id": "oil_containers",
+   "name": "Oil and fat containers",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "art": "art/bottle.svg",
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "id": "vacuum_sealer",
+   "name": "Vacuum sealer",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Power"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "id": "smoking_supplies",
+   "name": "Smoking supplies",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "food"
+  },
+  {
+   "id": "guest_bench",
+   "name": "Bench",
+   "dims": {
+    "w": 4,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "community"
+  },
+  {
+   "id": "guest_boot_tray",
+   "name": "Guest boot tray",
+   "dims": {
+    "w": 2.5,
+    "d": 1.5,
+    "h": 0.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "community"
+  },
+  {
+   "id": "coat_hooks",
+   "name": "Extra coat hooks",
+   "dims": {
+    "w": 3,
+    "d": 0.5,
+    "h": 1
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "community"
+  },
+  {
+   "id": "sharing_box",
+   "name": "Sharing box",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "community"
+  },
+  {
+   "id": "folding_chairs",
+   "name": "Folding chairs",
+   "dims": {
+    "w": 1.5,
+    "d": 0.5,
+    "h": 3
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "community"
+  },
+  {
+   "id": "sewing_station",
+   "name": "Sewing station",
+   "dims": {
+    "w": 3,
+    "d": 2,
+    "h": 2.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "NoFreeze"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "craft"
+  },
+  {
+   "id": "hides",
+   "name": "Hides drying",
+   "dims": {
+    "w": 3,
+    "d": 0.5,
+    "h": 3
+   },
+   "placements": [
+    "overhead",
+    "wall"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "craft"
+  },
+  {
+   "id": "carving_tools",
+   "name": "Carving tools",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "art": "art/toolbox.svg",
+   "home": "inside",
+   "category": "craft"
+  },
+  {
+   "id": "beading",
+   "name": "Beading and sewing supplies",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "NoFreeze"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "craft"
+  },
+  {
+   "id": "task_lamp",
+   "name": "Task lamp",
+   "dims": {
+    "w": 0.5,
+    "d": 0.5,
+    "h": 1
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Power"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "craft"
+  },
+  {
+   "id": "tool_rack",
+   "name": "Tool rack",
+   "dims": {
+    "w": 3,
+    "d": 0.5,
+    "h": 2
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "tools"
+  },
+  {
+   "id": "snowmachine_parts",
+   "name": "Snowmachine parts",
+   "dims": {
+    "w": 3,
+    "d": 2,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "tools"
+  },
+  {
+   "id": "chainsaw",
+   "name": "Chainsaw",
+   "dims": {
+    "w": 2.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "art": "art/chainsaw.svg",
+   "home": "outside",
+   "category": "tools"
+  },
+  {
+   "id": "fuel_can",
+   "name": "Fuel can",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [],
+   "count": 1,
+   "art": "art/jerrycan.svg",
+   "home": "outside",
+   "category": "tools"
+  },
+  {
+   "id": "parts_bins",
+   "name": "Spare parts bins",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "Tool"
+   ],
+   "count": 1,
+   "art": "art/toolbox.svg",
+   "home": "outside",
+   "category": "tools"
+  },
+  {
+   "id": "skis",
+   "name": "Skis and poles",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 6
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "play"
+  },
+  {
+   "id": "skates",
+   "name": "Ice skates",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 1
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "play"
+  },
+  {
+   "id": "fat_bike",
+   "name": "Fat bike",
+   "dims": {
+    "w": 6,
+    "d": 2,
+    "h": 3.5
+   },
+   "placements": [
+    "floor",
+    "wall"
+   ],
+   "tags": [
+    "Wet"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "play"
+  },
+  {
+   "id": "sports_bag",
+   "name": "Basketballs and sports bags",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf",
+    "floor"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "play"
+  },
+  {
+   "id": "dog_food",
+   "name": "Dog food bin",
+   "dims": {
+    "w": 1.5,
+    "d": 1.5,
+    "h": 2.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "household"
+  },
+  {
+   "id": "dog_harness",
+   "name": "Dog harnesses and lines",
+   "dims": {
+    "w": 1.5,
+    "d": 0.5,
+    "h": 2
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "play"
+  },
+  {
+   "id": "seed_trays",
+   "name": "Seedling trays",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf"
+   ],
+   "tags": [
+    "NoFreeze",
+    "Water"
+   ],
+   "count": 2,
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "id": "grow_light",
+   "name": "Grow light",
+   "dims": {
+    "w": 2,
+    "d": 0.5,
+    "h": 0.5
+   },
+   "placements": [
+    "wall",
+    "shelf"
+   ],
+   "tags": [
+    "Power"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "id": "guitar",
+   "name": "Guitar case",
+   "dims": {
+    "w": 1.5,
+    "d": 0.5,
+    "h": 3.5
+   },
+   "placements": [
+    "wall",
+    "floor"
+   ],
+   "tags": [
+    "NoFreeze"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "play"
+  },
+  {
+   "id": "stroller",
+   "name": "Stroller",
+   "dims": {
+    "w": 2,
+    "d": 3,
+    "h": 3.5
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "clothing"
+  },
+  {
+   "id": "kid_suits",
+   "name": "Kids' snowsuits",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 2.5
+   },
+   "placements": [
+    "wall"
+   ],
+   "tags": [
+    "Wet",
+    "Hook"
+   ],
+   "count": 2,
+   "home": "inside",
+   "category": "clothing"
+  },
+  {
+   "id": "recycling",
+   "name": "Recycling bins",
+   "dims": {
+    "w": 1.5,
+    "d": 1.5,
+    "h": 2
+   },
+   "placements": [
+    "floor"
+   ],
+   "tags": [
+    "Waste"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "household"
+  },
+  {
+   "id": "packages",
+   "name": "Package and mail drop",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "outside",
+   "category": "household"
+  },
+  {
+   "id": "laundry",
+   "name": "Laundry basket",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 1.5
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ],
+   "tags": [],
+   "count": 1,
+   "home": "inside",
+   "category": "household"
+  },
+  {
+   "id": "headlamps",
+   "name": "Headlamps and batteries",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf",
+    "wall"
+   ],
+   "tags": [
+    "Power"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "tools"
+  },
+  {
+   "id": "cords",
+   "name": "Block heater cords",
+   "dims": {
+    "w": 1,
+    "d": 0.5,
+    "h": 1
+   },
+   "placements": [
+    "wall",
+    "shelf"
+   ],
+   "tags": [
+    "Power"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "tools"
+  },
+  {
+   "id": "frozen_groceries",
+   "name": "Store-bought frozen food",
+   "dims": {
+    "w": 1.5,
+    "d": 1.5,
+    "h": 1
+   },
+   "placements": [
+    "container",
+    "shelf"
+   ],
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food"
+  },
+  {
+   "tags": [
+    "Food"
+   ],
+   "count": 2,
+   "home": "outside",
+   "category": "food",
+   "id": "flour_bags",
+   "name": "Flour, 50 lb bags",
+   "dims": {
+    "w": 2,
+    "d": 1.5,
+    "h": 1
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ]
+  },
+  {
+   "tags": [
+    "Food"
+   ],
+   "count": 2,
+   "home": "outside",
+   "category": "food",
+   "id": "rice_bags",
+   "name": "Rice, 25 lb bags",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ]
+  },
+  {
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "food",
+   "id": "sugar_bags",
+   "name": "Sugar and oats, bulk bags",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ]
+  },
+  {
+   "tags": [
+    "Food",
+    "NoFreeze"
+   ],
+   "count": 3,
+   "home": "outside",
+   "category": "food",
+   "id": "canned_cases",
+   "name": "Canned goods, cases",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf",
+    "floor"
+   ]
+  },
+  {
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "food",
+   "id": "pilot_bread",
+   "name": "Pilot bread and crackers, boxes",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf",
+    "floor"
+   ]
+  },
+  {
+   "tags": [
+    "Food"
+   ],
+   "count": 2,
+   "home": "outside",
+   "category": "food",
+   "id": "boxed_goods",
+   "name": "Boxed goods (cereal, pasta, mixes)",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ]
+  },
+  {
+   "tags": [
+    "Food",
+    "NoFreeze"
+   ],
+   "count": 2,
+   "home": "inside",
+   "category": "food",
+   "id": "canning_jars",
+   "name": "Home-canned jars (fish, meat, berries)",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ]
+  },
+  {
+   "tags": [
+    "Food",
+    "NoFreeze"
+   ],
+   "count": 3,
+   "home": "outside",
+   "category": "food",
+   "id": "drink_cases",
+   "name": "Drinks, cases (water, pop, juice)",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "floor",
+    "shelf"
+   ]
+  },
+  {
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food",
+   "id": "coffee_tea",
+   "name": "Coffee, tea and powdered milk",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "shelf"
+   ]
+  },
+  {
+   "tags": [
+    "Food"
+   ],
+   "count": 1,
+   "home": "inside",
+   "category": "food",
+   "id": "dried_salmon",
+   "name": "Dried salmon strips",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 0.5
+   },
+   "placements": [
+    "shelf",
+    "wall"
+   ]
+  },
+  {
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 2,
+   "home": "outside",
+   "category": "food",
+   "id": "frozen_caribou",
+   "name": "Caribou and moose cuts, wrapped",
+   "dims": {
+    "w": 1.5,
+    "d": 1.5,
+    "h": 1
+   },
+   "placements": [
+    "container",
+    "floor"
+   ]
+  },
+  {
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 2,
+   "home": "outside",
+   "category": "food",
+   "id": "frozen_fish",
+   "name": "Frozen whole fish (whitefish, salmon)",
+   "dims": {
+    "w": 2,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "container",
+    "floor"
+   ]
+  },
+  {
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "food",
+   "id": "frozen_birds",
+   "name": "Ducks, geese and ptarmigan, frozen",
+   "dims": {
+    "w": 1.5,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "container"
+   ]
+  },
+  {
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "food",
+   "id": "frozen_berries",
+   "name": "Frozen berries",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "container"
+   ]
+  },
+  {
+   "tags": [
+    "KeepFrozen",
+    "Food"
+   ],
+   "count": 1,
+   "home": "outside",
+   "category": "food",
+   "id": "seal_oil",
+   "name": "Seal oil and muktuk",
+   "dims": {
+    "w": 1,
+    "d": 1,
+    "h": 1
+   },
+   "placements": [
+    "container",
+    "shelf"
+   ]
+  }
+ ],
+ "personal": [
+  {
+   "id": "seedlings",
+   "name": "Start seedlings for a summer garden",
+   "blurb": "The entry gets the low spring sun. Can it be a greenhouse in April without freezing the trays?",
+   "items": [
+    "seed_trays",
+    "grow_light"
+   ]
+  },
+  {
+   "id": "dogs",
+   "name": "Keep a small dog team",
+   "blurb": "Harnesses, lines and a big bin of dog food that must stay away from the honey bucket.",
+   "items": [
+    "dog_food",
+    "dog_harness"
+   ]
+  },
+  {
+   "id": "guitar",
+   "name": "Keep a guitar where you can grab it",
+   "blurb": "Instruments crack in the cold. Is the entry the wrong place, or can part of it stay warm?",
+   "items": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "baby",
+   "name": "A baby on the way",
+   "blurb": "A stroller and small snowsuits: big, awkward things that need to be by the door.",
+   "items": [
+    "stroller",
+    "kid_suits"
+   ]
+  },
+  {
+   "id": "packages",
+   "name": "Everything arrives by mail",
+   "blurb": "Online orders come weekly. Where do boxes wait without blocking the door?",
+   "items": [
+    "packages",
+    "recycling"
+   ]
+  },
+  {
+   "id": "laundry",
+   "name": "Hang laundry to dry",
+   "blurb": "No dryer yet. Could the entry double as a drying room?",
+   "items": [
+    "laundry"
+   ]
+  }
+ ],
+ "goalKinds": {
+  "neighbor": {
+   "label": "New neighbor goal",
+   "short": "New neighbor",
+   "icon": "⌂",
+   "color": "#E9A23B"
+  },
+  "community": {
+   "label": "Community goal",
+   "short": "Community",
+   "icon": "◎",
+   "color": "#5B9BD5"
+  }
+ },
+ "hook": {
+  "perRail": 8
+ },
+ "defaultGoals": [
+  "dry_gear",
+  "keep_frozen",
+  "host"
+ ],
+ "extraFixtures": [
+  {
+   "id": "floating_shelf",
+   "name": "Floating shelf",
+   "kind": "floatShelf",
+   "dims": {
+    "w": 4,
+    "d": 1,
+    "h": 0.15
+   },
+   "mount": [
+    "wall"
+   ],
+   "mountHeightFt": 6.5,
+   "levels": [
+    {
+     "heightFt": 6.65,
+     "clearFt": 1.35,
+     "depthFt": 1,
+     "name": "floating shelf"
+    }
+   ]
+  },
+  {
+   "id": "boot_rack",
+   "name": "Boot rack",
+   "kind": "bootRack",
+   "dims": {
+    "w": 3,
+    "d": 1.25,
+    "h": 2
+   },
+   "mount": [
+    "floor"
+   ],
+   "levels": [
+    {
+     "heightFt": 0.15,
+     "clearFt": 1.85,
+     "depthFt": 1.25,
+     "name": "boot rack"
+    }
+   ],
+   "flags": [
+    "bootSpot"
+   ]
+  }
+ ],
+ "fixtureOverrides": {
+  "drying_rack": {
+   "levels": [
+    {
+     "heightFt": 0.5,
+     "clearFt": 4.5,
+     "depthFt": 1.5,
+     "name": "drying bars",
+     "hang": true
+    }
+   ]
+  }
+ }
+}

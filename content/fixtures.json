@@ -1,0 +1,269 @@
+[
+ {
+  "id": "shelf_d1",
+  "name": "Shelf, 1 ft deep",
+  "kind": "shelving",
+  "dims": {
+   "w": 3,
+   "d": 1,
+   "h": 6
+  },
+  "mount": [
+   "wall"
+  ],
+  "levels": [
+   {
+    "heightFt": 0,
+    "clearFt": 2.42,
+    "depthFt": 1,
+    "name": "bottom shelf"
+   },
+   {
+    "heightFt": 2.42,
+    "clearFt": 2,
+    "depthFt": 1,
+    "name": "middle shelf"
+   },
+   {
+    "heightFt": 4.42,
+    "clearFt": 1.5,
+    "depthFt": 1,
+    "name": "top shelf"
+   },
+   {
+    "heightFt": 6,
+    "clearFt": 2,
+    "depthFt": 1,
+    "name": "on top"
+   }
+  ]
+ },
+ {
+  "id": "shelf_d15",
+  "name": "Shelf, 1.5 ft deep",
+  "kind": "shelving",
+  "dims": {
+   "w": 3,
+   "d": 1.5,
+   "h": 6
+  },
+  "mount": [
+   "wall"
+  ],
+  "levels": [
+   {
+    "heightFt": 0,
+    "clearFt": 2.42,
+    "depthFt": 1.5,
+    "name": "bottom shelf"
+   },
+   {
+    "heightFt": 2.42,
+    "clearFt": 2,
+    "depthFt": 1.5,
+    "name": "middle shelf"
+   },
+   {
+    "heightFt": 4.42,
+    "clearFt": 1.5,
+    "depthFt": 1.5,
+    "name": "top shelf"
+   },
+   {
+    "heightFt": 6,
+    "clearFt": 2,
+    "depthFt": 1.5,
+    "name": "on top"
+   }
+  ]
+ },
+ {
+  "id": "shelf_d2",
+  "name": "Shelf, 2 ft deep",
+  "kind": "shelving",
+  "dims": {
+   "w": 4,
+   "d": 2,
+   "h": 6
+  },
+  "mount": [
+   "wall"
+  ],
+  "levels": [
+   {
+    "heightFt": 0,
+    "clearFt": 2.42,
+    "depthFt": 2,
+    "name": "bottom shelf"
+   },
+   {
+    "heightFt": 2.42,
+    "clearFt": 2,
+    "depthFt": 2,
+    "name": "middle shelf"
+   },
+   {
+    "heightFt": 4.42,
+    "clearFt": 1.5,
+    "depthFt": 2,
+    "name": "top shelf"
+   },
+   {
+    "heightFt": 6,
+    "clearFt": 2,
+    "depthFt": 2,
+    "name": "on top"
+   }
+  ]
+ },
+ {
+  "id": "hook_rail",
+  "name": "Hook rail",
+  "kind": "rail",
+  "dims": {
+   "w": 4,
+   "d": 0.5,
+   "h": 0.5
+  },
+  "mount": [
+   "wall"
+  ],
+  "mountHeightFt": 5
+ },
+ {
+  "id": "counter",
+  "name": "Counter",
+  "kind": "workSurface",
+  "dims": {
+   "w": 4,
+   "d": 2,
+   "h": 3
+  },
+  "mount": [
+   "floor",
+   "wall"
+  ],
+  "levels": [
+   {
+    "heightFt": 3,
+    "clearFt": 3,
+    "depthFt": 2,
+    "name": "top"
+   }
+  ],
+  "flags": [
+   "workSurface"
+  ]
+ },
+ {
+  "id": "work_table",
+  "name": "Work table",
+  "kind": "workSurface",
+  "dims": {
+   "w": 3,
+   "d": 2,
+   "h": 3
+  },
+  "mount": [
+   "floor"
+  ],
+  "levels": [
+   {
+    "heightFt": 3,
+    "clearFt": 3,
+    "depthFt": 2,
+    "name": "top"
+   }
+  ],
+  "flags": [
+   "workSurface"
+  ]
+ },
+ {
+  "id": "freezer_chest",
+  "name": "Chest freezer",
+  "kind": "container",
+  "dims": {
+   "w": 4,
+   "d": 2.5,
+   "h": 3
+  },
+  "mount": [
+   "floor"
+  ],
+  "capacitySqFt": 8,
+  "flags": [
+   "freezer"
+  ],
+  "tags": [
+   "Power"
+  ]
+ },
+ {
+  "id": "freezer_upright",
+  "name": "Upright freezer",
+  "kind": "container",
+  "dims": {
+   "w": 2.5,
+   "d": 2.5,
+   "h": 6
+  },
+  "mount": [
+   "floor"
+  ],
+  "capacitySqFt": 6,
+  "flags": [
+   "freezer"
+  ],
+  "tags": [
+   "Power"
+  ]
+ },
+ {
+  "id": "drying_rack",
+  "name": "Drying rack",
+  "kind": "rack",
+  "dims": {
+   "w": 3,
+   "d": 1.5,
+   "h": 5
+  },
+  "mount": [
+   "floor"
+  ],
+  "levels": [
+   {
+    "heightFt": 1.5,
+    "clearFt": 1.75,
+    "depthFt": 1.5,
+    "name": "lower rack"
+   },
+   {
+    "heightFt": 3.25,
+    "clearFt": 1.75,
+    "depthFt": 1.5,
+    "name": "upper rack"
+   }
+  ],
+  "flags": [
+   "dryingSpot"
+  ]
+ },
+ {
+  "id": "bench",
+  "name": "Bench",
+  "kind": "seat",
+  "dims": {
+   "w": 4,
+   "d": 1.5,
+   "h": 1.5
+  },
+  "mount": [
+   "floor"
+  ],
+  "flags": [
+   "bootSpot"
+  ],
+  "bootSpots": 2
+ }
+]

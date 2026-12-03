@@ -1,0 +1,50 @@
+[
+  { "id": "freeze_up", "name": "Freeze-Up",
+    "scene": "The fall harvest comes home just as everything freezes.",
+    "checks": [
+      { "type": "tagInZonesOrContainer", "tag": "KeepFrozen", "zones": ["Cold"], "containerKinds": ["freezer"] },
+      { "type": "openFloorForFootprint", "zones": ["Cold"], "w": 2, "d": 4 }
+    ],
+    "ask": "When a big harvest comes in, where does it go first?" },
+  { "id": "forty_below", "name": "Forty Below",
+    "scene": "A week at −40°F. Every second the door is open costs heat.",
+    "checks": [
+      { "type": "noTagInZone", "tag": "NoFreeze", "zone": "Cold" },
+      { "type": "clearPath" },
+      { "type": "doorSwingsClear" }
+    ],
+    "ask": "What's the first thing that freezes in your entry?" },
+  { "id": "snowed_in", "name": "Snowed In",
+    "scene": "A storm keeps everyone home for days.",
+    "checks": [
+      { "type": "allTagHaveDryingSpot", "tag": "Wet" },
+      { "type": "reachableFromDoor", "tag": "Water", "door": "interior" },
+      { "type": "noAdjacent", "tagA": "Food", "tagB": "Waste" }
+    ],
+    "ask": "What do you run out of first when you can't get out?" },
+  { "id": "power_outage", "name": "Power Outage",
+    "scene": "The power's out for two days.",
+    "checks": [
+      { "type": "containersInZone", "containerKind": "freezer", "zone": "Cold" }
+    ],
+    "ask": "What do you do now when the power goes out?" },
+  { "id": "guests_arrive", "name": "Guests Arrive",
+    "scene": "Four people come in at once.",
+    "checks": [
+      { "type": "openFloorInZones", "zones": ["Buffer", "Cold"], "minSqFt": 8 },
+      { "type": "bootSpots", "min": 4 }
+    ],
+    "ask": "Who usually comes in, and how often?" },
+  { "id": "honey_bucket_run", "name": "Honey Bucket Run",
+    "scene": "Time to take the waste out, in the dark and the cold.",
+    "checks": [
+      { "type": "routeToDoorAvoiding", "tag": "Waste", "door": "exterior", "avoidTag": "Food" }
+    ],
+    "ask": "How far is it to where waste goes?" },
+  { "id": "gear_repair", "name": "Gear Repair",
+    "scene": "Something broke and needs fixing today.",
+    "checks": [
+      { "type": "workSurfaceWithTagWithin", "tag": "Tool", "ft": 2 }
+    ],
+    "ask": "Where does this get fixed right now?" }
+]

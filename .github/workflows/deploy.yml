@@ -1,0 +1,79 @@
+# Publish the game to GitHub Pages, and keep the offline file up to date.
+#
+# Runs on every push to main (and from the Actions tab: "Run workflow"):
+#   1. Rebuilds the citation and offline/new-neighbor-offline.html from the current source.
+#      If they changed, commits them back to main, so the repo and the download never drift.
+#   2. Publishes the site (landing page, game, offline file, screenshots) to GitHub Pages.
+#      This part waits until the repository is public and Pages is switched on
+#      (Settings > Pages > Source: "GitHub Actions"). Until then it's skipped, not failed.
+#
+# Watch it run: the repository's "Actions" tab. A green check means it worked; a red X means
+# a step failed: click into the run and open the red step to read why.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the rebuilt offline file back to main
+  pages: write      # to publish to GitHub Pages
+  id-token: write   # required by GitHub Pages
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install the build tools (three.js)
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"   # browsers are only for screenshots and tests
+
+      - name: Rebuild the citation and the offline file
+        run: npm run build:offline
+
+      - name: Commit the rebuilt files if they changed
+        run: |
+          if git diff --quiet -- offline/new-neighbor-offline.html src/v2/citation.js README.md; then
+            echo "The offline file was already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add offline/new-neighbor-offline.html src/v2/citation.js README.md
+            git commit -m "Rebuild the offline file from the current source"
+            git push
+          fi
+
+      - name: Gather the website files
+        run: |
+          mkdir -p _site/docs
+          cp -r index.html styles.css src content offline _site/
+          cp -r docs/screenshots _site/docs/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    # Only once the repository is public (GitHub Pages for private repositories needs a paid plan).
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -34,8 +34,8 @@ function home() {
         <span class="tag-new">New</span>
         <h2>The New Neighbor</h2>
         <p>A neighbor is moving up from the south and has never used an arctic entryway. Set goals with them, sort what comes in from outside and inside, design the room, fill it, and score how well the space fits.</p>
-        <span class="home-meta">2–6 players · online on everyone's own phone, or on one computer · about 45 minutes</span>
-        <span class="home-go">Play online →</span>
+        <span class="home-meta">2–6 players around one shared screen, or on your own · about 45 minutes</span>
+        <span class="home-go">Play now →</span>
       </button>
       <button class="home-card" data-offline>
         ${offlineHero()}

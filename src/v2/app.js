@@ -227,12 +227,12 @@ SCREENS.landing = {
     ${OFFLINE ? `<div class="choice-grid offline-grid">
       ${choiceCard('Play on this device', 'Everyone shares this laptop or tablet and switches players with tabs, or one person plays every part. No internet needed.', '<div class="stack"><button class="primary" data-act="localSetup">Play together</button><button data-act="localSolo">Play on my own</button></div>')}
       <div class="panel choice-card" id="archive-card"></div>
-    </div>` : `<div class="choice-grid">
-      ${choiceCard('Host a game', 'For the new neighbor. Make a game code, share it, and everyone joins from their own phone or computer.', '<button class="primary" data-act="host">Host as the new neighbor</button>')}
-      ${choiceCard('Join a game', 'For community members. Enter the code the new neighbor shares with you.', `<button class="primary" data-act="joinScreen" ${net.available ? '' : 'disabled'}>Join with a code</button>`)}
+    </div>` : `<div class="choice-grid ${net.available ? '' : 'offline-grid'}">
+      ${net.available ? `${choiceCard('Host a game', 'For the new neighbor. Make a game code, share it, and everyone joins from their own phone or computer.', '<button class="primary" data-act="host">Host as the new neighbor</button>')}
+      ${choiceCard('Join a game', 'For community members. Enter the code the new neighbor shares with you.', `<button class="primary" data-act="joinScreen" ${net.available ? '' : 'disabled'}>Join with a code</button>`)}` : ''}
       ${choiceCard('One computer', 'Everyone shares this screen and switches players with tabs. Or play on your own, with every tool on one screen.', '<div class="stack"><button class="primary" data-act="localSetup">Play together</button><button data-act="localSolo">Play on my own</button></div>')}
     </div>
-    ${net.available ? '' : '<p class="notice" style="margin-top:1rem">Hosting and joining work when this page is opened from its claude.ai link by people signed in with access to it. Here, only one-computer play is available.</p>'}`}
+`}
     <details class="panel rules" open style="margin-top:1rem"><summary><h2 style="display:inline">How it plays</h2></summary>${rulesHTML()}
       <p class="small"><button class="small" data-act="drawings">How to read the drawings</button></p></details>
   </div>`,

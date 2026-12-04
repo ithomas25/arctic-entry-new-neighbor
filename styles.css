@@ -851,3 +851,14 @@ input[type=range] { width: 100%; accent-color: var(--g1, #2D5856); }
   .landing-hero, .landing-facts, .landing-modes { grid-template-columns: 1fr; }
   .landing-art { height: 180px; }
 }
+
+/* ---------- Footer and credits ---------- */
+#site-foot { max-width: 1040px; margin: 0 auto; padding: 1rem 1rem 1.5rem; font-size: .85rem; color: var(--ink-soft); border-top: 1px solid var(--line); text-align: center; }
+#site-foot p { margin: 0; }
+#site-foot a, .linkish { color: inherit; text-decoration: underline; }
+.linkish { background: none; border: 0; padding: 0; min-height: 0; font: inherit; cursor: pointer; }
+body.nb #site-foot { border-top: 0; padding: .4rem 1rem .8rem; }
+.site-foot-fold summary { cursor: pointer; display: inline-block; }
+.site-foot-fold p { margin-top: .3rem; }
+.credits pre.cite { white-space: pre-wrap; word-break: break-word; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; font-size: .8rem; margin: 0 0 .8rem; }
+.credits h3 { margin-top: .8rem; }

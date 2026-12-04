@@ -1,6 +1,7 @@
 // The landing page: what the game is, how to play it, and the Play and Download buttons.
 // Once a game starts, that's kept for this browser tab, so a refresh lands back in the game.
 import { neighborHero } from './v2/art.js';
+import { footerHTML } from './v2/credits.js';
 
 const $ = (s) => document.querySelector(s);
 const OFFLINE_FILE = 'offline/new-neighbor-offline.html';
@@ -88,6 +89,7 @@ function home() {
       <p class="small hint offline-status" aria-live="polite"></p>
     </section>
   </div>`;
+  $('#site-foot').innerHTML = footerHTML();
   $('#screen').onclick = (e) => {
     if (e.target.closest('[data-offline]')) { downloadOffline(); return; }
     const b = e.target.closest('[data-v]'); if (b) { $('#screen').onclick = null; start(b.dataset.v); }

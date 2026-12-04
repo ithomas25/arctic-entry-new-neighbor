@@ -1,6 +1,7 @@
 // The New Neighbor: Credits & contact. Shown from the toolbar and at the end of the game,
 // and kept in one place so the landing page, the game and the offline file say the same thing.
 // Anything in [SQUARE BRACKETS] is still to be filled in by the project team.
+import { APA, BIBTEX } from './citation.js';
 export const REPO_URL = 'https://github.com/ithomas25/arctic-entry-new-neighbor';
 export const PROJECT_URL = 'https://akcollaboratory.org';
 
@@ -29,5 +30,36 @@ export function creditsHTML() {
     <h3>Contact</h3>
     <p>${CONTACT}</p>
     <h3>Source</h3>
-    <p>The game's code and content are on GitHub: ${link(REPO_URL, 'arctic-entry-new-neighbor')}.</p>`;
+    <p>The game's code and content are on GitHub: ${link(REPO_URL, 'arctic-entry-new-neighbor')}.</p>
+    <h3>How to cite</h3>
+    <p>If you use this work in your research, please cite the following:</p>
+    <p class="small"><b>APA</b> <button type="button" class="small" data-copy="apa">Copy</button></p>
+    <pre class="cite"><code>${esc(APA)}</code></pre>
+    <p class="small"><b>BibTeX</b> <button type="button" class="small" data-copy="bibtex">Copy</button></p>
+    <pre class="cite"><code>${esc(BIBTEX)}</code></pre>`;
 }
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+// Open Credits & contact in the page's dialog (from the game's toolbar, the score, or a footer).
+export function showCredits() {
+  const dlg = document.getElementById('dialog');
+  dlg.innerHTML = `<form method="dialog" class="stack credits" data-raw>${creditsHTML()}<div class="row"><button class="primary" value="ok">Close</button></div></form>`;
+  if (!dlg.open) dlg.showModal();
+}
+
+// The footer: in full on the landing page, folded into one small line during a game.
+export function footerHTML({ fold = false } = {}) {
+  const body = `<span>Isabella Thomas · Curtis Trueblood · Todd Nicewonger</span> · <span>Co-Designing Arctic Entryways, ${link(PROJECT_URL, 'AK Design Collaboratory')}</span> · <button type="button" class="linkish" data-credits>Credits</button> · ${link(REPO_URL, 'Source on GitHub')}`;
+  return fold ? `<details class="site-foot-fold" data-raw><summary>About this game</summary><p>${body}</p></details>` : `<p data-raw>${body}</p>`;
+}
+
+// The Copy buttons and footer Credits links work wherever they appear.
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-credits]')) { showCredits(); return; }
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const text = b.dataset.copy === 'apa' ? APA : BIBTEX;
+  const done = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
+  navigator.clipboard?.writeText(text).then(() => done('Copied ✓'), () => done('Select and copy the text below'));
+  if (!navigator.clipboard) done('Select and copy the text below');
+});

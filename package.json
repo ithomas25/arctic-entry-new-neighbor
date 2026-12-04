@@ -6,6 +6,7 @@
   "homepage": "https://github.com/ithomas25/arctic-entry-new-neighbor",
   "scripts": {
     "start": "npx --yes serve .",
+    "cite": "node scripts/cite.js",
     "screenshots": "node scripts/screenshots.js",
     "test:play": "node scripts/test-play.js"
   },

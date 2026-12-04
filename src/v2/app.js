@@ -6,7 +6,7 @@ import { itemFront, planSVG, elevationSVG, onWall, alongFromU, fmtFt, NEAR_WALL 
 import { AxonView } from './scene.js';
 import { showHelp, maybeHelp, rulesHTML, viewHelp, siteHelp } from './help.js';
 import { bearFor } from './bear.js';
-import { creditsHTML } from './credits.js';
+import { showCredits, footerHTML } from './credits.js';
 import { neighborHero } from './art.js';
 import { setTerm, termWord } from './term.js';
 import { WindView, sitePolys, housePlanPoly, planVector, windTravel, compassSVG, bearingName, bearingWords, exposure, BEARINGS } from './wind.js';
@@ -39,6 +39,7 @@ async function boot() {
     return;
   }
   G.render = render;
+  const foot = $('#site-foot'); if (foot) foot.innerHTML = footerHTML({ fold: true });
   // The agreement bar lives in the pinned header, in the same spot on every step.
   const ab = document.createElement('div');
   ab.id = 'agreebar';
@@ -1175,13 +1176,6 @@ async function enterSeat(code, i) {
   G.ui.seat = i;
   const name = G.ui.joinName || `Neighbor ${i}`;
   setTimeout(() => dispatch('setName', { name }, i), 400);
-}
-
-// Credits & contact, in the page's dialog (from the toolbar and the score).
-function showCredits() {
-  const dlg = $('#dialog');
-  dlg.innerHTML = `<form method="dialog" class="stack credits" data-raw>${creditsHTML()}<div class="row"><button class="primary" value="ok">Close</button></div></form>`;
-  if (!dlg.open) dlg.showModal();
 }
 
 // In-page confirmation (embedded pages can't rely on window.confirm).

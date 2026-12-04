@@ -9,9 +9,9 @@ import { HOUSE, ENTRY_SQ, sideLen } from './wind.js';
 
 export const NEIGHBOR = 0;
 export const MAX_COMMUNITY = 5;
-export const PHASES = ['setup', 'goals', 'sort', 'orient', 'design', 'place', 'score', 'feedback'];
+export const PHASES = ['setup', 'goals', 'sort', 'orient', 'design', 'place', 'score'];
 export const STEPS = ['goals', 'sort', 'orient', 'design', 'place']; // the exercises a host can choose from
-export const STEP_TITLES = { goals: 'Set goals', sort: 'Sort what comes in', orient: 'Orient your arctic entry', design: 'Design your entry', place: 'Place everything', score: 'Score', feedback: 'Feedback' };
+export const STEP_TITLES = { goals: 'Set goals', sort: 'Sort what comes in', orient: 'Orient your arctic entry', design: 'Design your entry', place: 'Place everything', score: 'Score' };
 export const STEP_BLURBS = {
   goals: 'Choose and write goals for the entry together.',
   sort: 'Drag what belongs into the arctic entry.',
@@ -45,13 +45,13 @@ export function cleanTerm(p) {
 // "Step 2 · Sort what comes in", numbered among the steps this game uses.
 export function stepName(st, phase) {
   if (!STEP_TITLES[phase]) return null;
-  const list = [...(st.steps ?? STEPS), 'score', ...(st.feedbackOn ? ['feedback'] : [])];
+  const list = [...(st.steps ?? STEPS), 'score'];
   const n = list.indexOf(phase) + 1;
   return `Step ${n || '·'} · ${STEP_TITLES[phase]}`;
 }
 
 export function initialState() {
-  return { v: 3, phase: 'setup', players: { 0: { name: 'New neighbor' } }, community: [], steps: [...STEPS], helper: false, feedbackOn: false, feedback: {}, solo: false, term: null, storm: 0, sites: {}, nextId: 1, goals: [], prompts: [], items: {}, suggested: {}, rooms: {}, placed: {}, agree: {}, auto: {}, filled: {} };
+  return { v: 3, phase: 'setup', players: { 0: { name: 'New neighbor' } }, community: [], steps: [...STEPS], helper: false, solo: false, term: null, storm: 0, sites: {}, nextId: 1, goals: [], prompts: [], items: {}, suggested: {}, rooms: {}, placed: {}, agree: {}, auto: {}, filled: {} };
 }
 
 // Playing alone, the one player is a community member (seat 1) helping a new neighbor who
@@ -149,10 +149,6 @@ export function canPerform(st, a, content) {
     case 'optOutDesign': return st.phase === 'design' ? neighborOnly : 'Not now';
     case 'place': case 'unplace': case 'autoPlace': return st.phase === 'place' ? (st.rooms[seat] ? null : 'You have no room') : 'Things are placed in step 4';
     case 'optOutPlace': return st.phase === 'place' ? neighborOnly : 'Not now';
-    case 'toFeedback': return st.phase === 'score' && st.feedbackOn ? (st.solo ? null : neighborOnly) : 'Not now';
-    case 'submitFeedback':
-      if (!['score', 'feedback'].includes(st.phase) || !st.feedbackOn) return 'The feedback form comes after the score';
-      return JSON.stringify(p.answers ?? {}).length > 12000 ? 'That answer is too long' : null;
   }
   return `Unknown action ${type}`;
 }
@@ -179,9 +175,7 @@ export function apply(state, action, content) {
       st.steps = p.steps ? STEPS.filter((s) => p.steps.includes(s)) : [...STEPS];
       st.helper = true; // the helper bear and the step guides are always on
       st.gameId = String(p.gameId ?? '').slice(0, 24);
-      st.place = String(p.place ?? '').trim().slice(0, 80);
       st.date = String(p.date ?? '').slice(0, 24);
-      st.feedbackOn = !!p.feedback;
       // Everything starts where it lives now: outside (yard, shed, truck) or inside the house.
       for (const it of nb.items) for (let k = 0; k < it.count; k++) { const uid = id('i'); st.items[uid] = { uid, id: it.id, where: it.home }; }
       for (const s of seatsInGame(st)) { st.rooms[s] = defaultRoom(nb); st.placed[s] = {}; st.sites[s] = defaultSite(); }
@@ -189,7 +183,7 @@ export function apply(state, action, content) {
       goTo(st, content, st.steps[0] ?? 'score');
       break;
     }
-    case 'playAgain': { const fresh = initialState(); fresh.players = st.players; fresh.steps = st.steps; fresh.helper = st.helper; fresh.feedbackOn = st.feedbackOn; fresh.place = st.place; fresh.solo = st.solo; fresh.term = st.term; return { state: fresh }; }
+    case 'playAgain': { const fresh = initialState(); fresh.players = st.players; fresh.steps = st.steps; fresh.helper = st.helper; fresh.solo = st.solo; fresh.term = st.term; return { state: fresh }; }
 
     // ----- step 1: goals -----
     case 'pickGoal': {
@@ -312,8 +306,6 @@ export function apply(state, action, content) {
       for (const s of seatsInGame(st)) if (!Object.keys(st.placed[s]).length) fillRoom(st, content, s);
       goTo(st, content, 'score');
       break;
-    case 'toFeedback': st.phase = 'feedback'; break;
-    case 'submitFeedback': st.feedback[seat] = { answers: p.answers ?? {}, at: action.at ?? Date.now() }; break;
   }
   return { state: st };
 }

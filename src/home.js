@@ -40,7 +40,7 @@ function home() {
       <button class="home-card" data-offline>
         ${offlineHero()}
         <h2>The New Neighbor, offline</h2>
-        <p>The same game in one file for places with no internet. Download it while you're connected, copy it to a laptop or tablet, and open it in the browser. Everyone plays on that one device, and feedback is saved on it until you export it.</p>
+        <p>The same game in one file for places with no internet. Download it while you're connected, copy it to a laptop or tablet, and open it in the browser. Everyone plays on that one device.</p>
         <span class="home-meta">2–6 players on one shared device · no internet needed · about 1 MB</span>
         <span class="home-go">Download the offline file ⤓</span>
       </button>

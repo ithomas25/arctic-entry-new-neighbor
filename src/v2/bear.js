@@ -8,7 +8,7 @@ const TALK = {
   landing: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. To start, pick how you\'ll play.',
     'Playing together in one room? "One computer" is the easiest way to begin.', ...(window.claude ? ['If everyone has a phone, the new neighbor hosts and everyone else joins with a code.'] : [])],
   landingOffline: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. Press "Start a game" and pass this device around.',
-    'Everything you need is in this one file. No internet needed!', 'Feedback answers are saved on this device. Download them before you clear anything.'],
+    'Everything you need is in this one file. No internet needed!'],
   host: ['You\'re the new neighbor, so you host. Press "Make a game code", then share the four letters with your community so they can come over.',
     'Type your name first, so everyone knows who just moved in.'],
   join: ['Your new neighbor has a four-letter code. Type it in with your name, and you\'ll be at their door.',
@@ -16,7 +16,7 @@ const TALK = {
   waiting: ['You\'re in! While everyone arrives, think about what you keep in your own entry. The game starts when the new neighbor is ready.',
     'Waiting is part of moving day. Hang tight!'],
   setup: ['Let\'s plan the moving day. Choose which steps to play: each one is an exercise. Leave one out and I\'ll fill it in for you.',
-    'Short on time? Untick a step or two. The game fills in what you skip.', 'The feedback form at the end helps the people who made this game.'],
+    'Short on time? Untick a step or two. The game fills in what you skip.'],
   'goals:neighbor': ['Welcome to the neighborhood! First, what do you want your entry to do for you? Click a suggested goal to add it, or write your own.',
     'Try a personal goal too: something only your household would need.', 'You can click any of your goals to change its wording after your neighbors weigh in.',
     'Add a prompt at the bottom of the page to get your neighbors thinking.', 'When the goals feel right, press "I agree" in the bar at the top.'],
@@ -39,8 +39,6 @@ const TALK = {
     'Anything left in the toolbar counts against your score.', 'Done unpacking? Press "I agree" at the top.'],
   score: ['Moving day is done! Every room gets its own score. Goals in their own colours show what each room did for the new neighbor.',
     'Pick a row to see someone else\'s room in 3D.', 'Talk it over: who made a small room work? What would you do differently?'],
-  feedback: ['Thanks for helping your new neighbor settle in! Please fill out this short form. Skip any question you like.',
-    'There are no wrong answers. Short ones are fine.'],
 };
 
 const BEAR_SVG = `<svg viewBox="0 0 120 120" aria-hidden="true">

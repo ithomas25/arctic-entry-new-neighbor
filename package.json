@@ -8,7 +8,8 @@
     "start": "npx --yes serve .",
     "cite": "node scripts/cite.js",
     "screenshots": "node scripts/screenshots.js",
-    "test:play": "node scripts/test-play.js"
+    "test:play": "node scripts/test-play.js",
+    "build:offline": "node scripts/cite.js && node scripts/build-offline.js"
   },
   "devDependencies": {
     "playwright": "1.63.0",

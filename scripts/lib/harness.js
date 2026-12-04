@@ -74,12 +74,13 @@ function helpers(page, touch) {
 
 // Play one whole game. `players` is how many community members sit at the shared screen
 // (0 = playing solo). `onStep(name)` runs once each step is set up, for screenshots.
-async function playthrough(g, { players = 2, onStep = async () => {} } = {}) {
+// `url` defaults to the landing page; the offline file opens straight into the game.
+async function playthrough(g, { players = 2, onStep = async () => {}, url = SITE } = {}) {
   const { page, press, drag, seat, nextStep, state } = g;
   const solo = players === 0;
   const me = 1; // the community seat that does the hands-on work (the only seat when solo)
-  await page.goto(SITE);
-  await press('[data-v="v2"]');
+  await page.goto(url);
+  if (url === SITE) await press('[data-v="v2"]');
   await page.waitForSelector('[data-act="localSetup"]');
   await press(solo ? '[data-act="localSolo"]' : '[data-act="localSetup"]');
   if (!solo) for (let n = 2; n < players; n++) await press('[data-act="localCount"][data-arg="1"]');

@@ -1,0 +1,16 @@
+{
+  "name": "arctic-entry-new-neighbor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The New Neighbor: a co-design game about the arctic entryway, for one shared screen.",
+  "homepage": "https://github.com/ithomas25/arctic-entry-new-neighbor",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "screenshots": "node scripts/screenshots.js",
+    "test:play": "node scripts/test-play.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "three": "0.160.0"
+  }
+}

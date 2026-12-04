@@ -824,3 +824,30 @@ input[type=range] { width: 100%; accent-color: var(--g1, #2D5856); }
 .choice-go .stack { gap: .4rem; }
 .choice-go .stack button { width: 100%; }
 @media (max-width: 640px) { .compass-wrap svg { width: 64px; height: 64px; } }
+
+/* ---------- Landing page (one-shared-device edition) ---------- */
+.landing { padding-bottom: 2rem; }
+.landing section { margin-top: 2.2rem; }
+.landing-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 1.2rem; }
+.landing-hero h1 { font-size: 2.6rem; margin-bottom: .3rem; }
+.landing-hero .lead { font-size: 1.15rem; }
+.landing .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--ink-soft); margin-bottom: .3rem; }
+.landing-art { height: 260px; margin: 0; }
+.landing-go { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.landing-go button { font-size: 1.05rem; padding: .6rem 1.2rem; }
+.landing-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.landing-facts .panel + .panel, .landing-modes .panel + .panel { margin-top: 0; }
+.landing-facts p { margin: 0; }
+.landing .lead-in { font-size: 1.1rem; max-width: 780px; }
+.landing-modes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin-bottom: .8rem; }
+.landing-modes ul { padding-left: 1.1rem; margin: 0; }
+.landing-modes li { margin-bottom: .55rem; }
+.landing-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.2rem; }
+.landing-step figure { margin: 0; }
+.landing-step img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.landing-step figcaption { margin-top: .5rem; font-size: .95rem; }
+.landing-offline p { max-width: 780px; }
+@media (max-width: 760px) {
+  .landing-hero, .landing-facts, .landing-modes { grid-template-columns: 1fr; }
+  .landing-art { height: 180px; }
+}

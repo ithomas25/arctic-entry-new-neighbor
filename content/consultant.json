@@ -1,8 +1,0 @@
-[
-  { "id": "freight", "name": "Freight", "playWhen": "A large item or fixture goes on the board, or someone upgrades the board size", "ask": "This has to arrive by barge or plane. Is it worth what it costs to get here?", "knowledge": "Shipping seasons, freight costs, what's available locally" },
-  { "id": "ground", "name": "Ground & Foundation", "playWhen": "The board is Large, or heavy items cluster in one area", "ask": "What's under this entry, and how much can it carry?", "knowledge": "Permafrost, frost heave, foundation types, weight" },
-  { "id": "heat", "name": "Heat Loss", "playWhen": "The board is Medium or Large, or a door swing or clear path is blocked", "ask": "Every extra square foot and every open door costs heat. Where is it worth it?", "knowledge": "Insulation, heating costs, how air leaks between zones" },
-  { "id": "air", "name": "Air & Ventilation", "playWhen": "Fuel, Waste or lots of Wet items are placed", "ask": "Fumes, smells and moisture need somewhere to go. Where does the air come from?", "knowledge": "Ventilation, condensation, frost buildup, health" },
-  { "id": "door", "name": "Door Clearance", "playWhen": "Something goes near a door or the clear path", "ask": "Can someone carrying a full load get through? Several people at once?", "knowledge": "Door widths, swing direction, egress, accessibility" },
-  { "id": "snow", "name": "Snow & Wind", "playWhen": "The exterior door is placed or moved", "ask": "Where do drifts pile up? Does this door still open after a storm?", "knowledge": "Prevailing winds, drift patterns, door orientation, overhangs" }
-]

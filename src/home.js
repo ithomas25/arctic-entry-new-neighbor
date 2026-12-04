@@ -1,6 +1,6 @@
 // The home page: choose which version of the game to play. The choice is kept for this
 // browser tab, so a refresh (or rejoining an online game) lands back in the same version.
-import { neighborHero, offlineHero, householdsHero } from './v2/art.js';
+import { neighborHero, offlineHero } from './v2/art.js';
 
 const $ = (s) => document.querySelector(s);
 const OFFLINE_FILE = 'offline/new-neighbor-offline.html';
@@ -8,7 +8,6 @@ const get = (k) => { try { return sessionStorage.getItem(k); } catch { return nu
 const set = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* fine without it */ } };
 
 const VERSIONS = {
-  v1: () => import('./ui/app.js'),
   v2: () => import('./v2/app.js'),
 };
 
@@ -44,13 +43,6 @@ function home() {
         <p>The same game in one file for places with no internet. Download it while you're connected, copy it to a laptop or tablet, and open it in the browser. Everyone plays on that one device, and feedback is saved on it until you export it.</p>
         <span class="home-meta">2–6 players on one shared device · no internet needed · about 1 MB</span>
         <span class="home-go">Download the offline file ⤓</span>
-      </button>
-      <button class="home-card" data-v="v1">
-        ${householdsHero()}
-        <h2>Four Households</h2>
-        <p>The first version. Four players at the four walls set Household goals, draft supplies onto one barge, lay out and organize each Household's porch together, and then winter tests every porch.</p>
-        <span class="home-meta">4 players plus a moderator · about 90 minutes</span>
-        <span class="home-go">Play the first version →</span>
       </button>
     </div>
   </div>`;

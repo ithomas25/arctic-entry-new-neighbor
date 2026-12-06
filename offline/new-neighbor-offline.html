@@ -831,12 +831,51 @@ input[type=range] { width: 100%; accent-color: var(--g1, #2D5856); }
 .choice-go .stack button { width: 100%; }
 @media (max-width: 640px) { .compass-wrap svg { width: 64px; height: 64px; } }
 
+/* ---------- Landing page (one-shared-device edition) ---------- */
+.landing { padding-bottom: 2rem; }
+.landing section { margin-top: 2.2rem; }
+.landing-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 1.2rem; }
+.landing-hero h1 { font-size: 2.6rem; margin-bottom: .3rem; }
+.landing-hero .lead { font-size: 1.15rem; }
+.landing .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--ink-soft); margin-bottom: .3rem; }
+.landing-art { height: 260px; margin: 0; }
+.landing-go { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.landing-go button { font-size: 1.05rem; padding: .6rem 1.2rem; }
+.landing-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.landing-facts .panel + .panel, .landing-modes .panel + .panel { margin-top: 0; }
+.landing-facts p { margin: 0; }
+.landing .lead-in { font-size: 1.1rem; max-width: 780px; }
+.landing-modes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin-bottom: .8rem; }
+.landing-modes ul { padding-left: 1.1rem; margin: 0; }
+.landing-modes li { margin-bottom: .55rem; }
+.landing-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.2rem; }
+.landing-step figure { margin: 0; }
+.landing-step img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.landing-step figcaption { margin-top: .5rem; font-size: .95rem; }
+.landing-offline p { max-width: 780px; }
+@media (max-width: 760px) {
+  .landing-hero, .landing-facts, .landing-modes { grid-template-columns: 1fr; }
+  .landing-art { height: 180px; }
+}
+
+/* ---------- Footer and credits ---------- */
+#site-foot { max-width: 1040px; margin: 0 auto; padding: 1rem 1rem 1.5rem; font-size: .85rem; color: var(--ink-soft); border-top: 1px solid var(--line); text-align: center; }
+#site-foot p { margin: 0; }
+#site-foot a, .linkish { color: inherit; text-decoration: underline; }
+.linkish { background: none; border: 0; padding: 0; min-height: 0; font: inherit; cursor: pointer; }
+body.nb #site-foot { border-top: 0; padding: .4rem 1rem .8rem; }
+.site-foot-fold summary { cursor: pointer; display: inline-block; }
+.site-foot-fold p { margin-top: .3rem; }
+.credits pre.cite { white-space: pre-wrap; word-break: break-word; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; font-size: .8rem; margin: 0 0 .8rem; }
+.credits h3 { margin-top: .8rem; }
+
 </style>
 </head><body>
 <div class="pinned"><header id="top"></header>
 <nav id="tabs" aria-label="Seats"></nav>
 <div id="ribbon" role="toolbar" aria-label="Tools"></div></div>
 <main id="screen"></main>
+<footer id="site-foot"></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="dialog"></dialog>
 <dialog id="intro" aria-label="Phase guide"></dialog>
@@ -1704,9 +1743,9 @@ const { HOUSE, ENTRY_SQ, sideLen } = __m_src_v2_wind_js;
 
 const NEIGHBOR = 0;
 const MAX_COMMUNITY = 5;
-const PHASES = ['setup', 'goals', 'sort', 'orient', 'design', 'place', 'score', 'feedback'];
+const PHASES = ['setup', 'goals', 'sort', 'orient', 'design', 'place', 'score'];
 const STEPS = ['goals', 'sort', 'orient', 'design', 'place']; // the exercises a host can choose from
-const STEP_TITLES = { goals: 'Set goals', sort: 'Sort what comes in', orient: 'Orient your arctic entry', design: 'Design your entry', place: 'Place everything', score: 'Score', feedback: 'Feedback' };
+const STEP_TITLES = { goals: 'Set goals', sort: 'Sort what comes in', orient: 'Orient your arctic entry', design: 'Design your entry', place: 'Place everything', score: 'Score' };
 const STEP_BLURBS = {
   goals: 'Choose and write goals for the entry together.',
   sort: 'Drag what belongs into the arctic entry.',
@@ -1740,13 +1779,13 @@ function cleanTerm(p) {
 // "Step 2 · Sort what comes in", numbered among the steps this game uses.
 function stepName(st, phase) {
   if (!STEP_TITLES[phase]) return null;
-  const list = [...(st.steps ?? STEPS), 'score', ...(st.feedbackOn ? ['feedback'] : [])];
+  const list = [...(st.steps ?? STEPS), 'score'];
   const n = list.indexOf(phase) + 1;
   return `Step ${n || '·'} · ${STEP_TITLES[phase]}`;
 }
 
 function initialState() {
-  return { v: 3, phase: 'setup', players: { 0: { name: 'New neighbor' } }, community: [], steps: [...STEPS], helper: false, feedbackOn: false, feedback: {}, solo: false, term: null, storm: 0, sites: {}, nextId: 1, goals: [], prompts: [], items: {}, suggested: {}, rooms: {}, placed: {}, agree: {}, auto: {}, filled: {} };
+  return { v: 3, phase: 'setup', players: { 0: { name: 'New neighbor' } }, community: [], steps: [...STEPS], helper: false, solo: false, term: null, storm: 0, sites: {}, nextId: 1, goals: [], prompts: [], items: {}, suggested: {}, rooms: {}, placed: {}, agree: {}, auto: {}, filled: {} };
 }
 
 // Playing alone, the one player is a community member (seat 1) helping a new neighbor who
@@ -1844,10 +1883,6 @@ function canPerform(st, a, content) {
     case 'optOutDesign': return st.phase === 'design' ? neighborOnly : 'Not now';
     case 'place': case 'unplace': case 'autoPlace': return st.phase === 'place' ? (st.rooms[seat] ? null : 'You have no room') : 'Things are placed in step 4';
     case 'optOutPlace': return st.phase === 'place' ? neighborOnly : 'Not now';
-    case 'toFeedback': return st.phase === 'score' && st.feedbackOn ? (st.solo ? null : neighborOnly) : 'Not now';
-    case 'submitFeedback':
-      if (!['score', 'feedback'].includes(st.phase) || !st.feedbackOn) return 'The feedback form comes after the score';
-      return JSON.stringify(p.answers ?? {}).length > 12000 ? 'That answer is too long' : null;
   }
   return `Unknown action ${type}`;
 }
@@ -1874,9 +1909,7 @@ function apply(state, action, content) {
       st.steps = p.steps ? STEPS.filter((s) => p.steps.includes(s)) : [...STEPS];
       st.helper = true; // the helper bear and the step guides are always on
       st.gameId = String(p.gameId ?? '').slice(0, 24);
-      st.place = String(p.place ?? '').trim().slice(0, 80);
       st.date = String(p.date ?? '').slice(0, 24);
-      st.feedbackOn = !!p.feedback;
       // Everything starts where it lives now: outside (yard, shed, truck) or inside the house.
       for (const it of nb.items) for (let k = 0; k < it.count; k++) { const uid = id('i'); st.items[uid] = { uid, id: it.id, where: it.home }; }
       for (const s of seatsInGame(st)) { st.rooms[s] = defaultRoom(nb); st.placed[s] = {}; st.sites[s] = defaultSite(); }
@@ -1884,7 +1917,7 @@ function apply(state, action, content) {
       goTo(st, content, st.steps[0] ?? 'score');
       break;
     }
-    case 'playAgain': { const fresh = initialState(); fresh.players = st.players; fresh.steps = st.steps; fresh.helper = st.helper; fresh.feedbackOn = st.feedbackOn; fresh.place = st.place; fresh.solo = st.solo; fresh.term = st.term; return { state: fresh }; }
+    case 'playAgain': { const fresh = initialState(); fresh.players = st.players; fresh.steps = st.steps; fresh.helper = st.helper; fresh.solo = st.solo; fresh.term = st.term; return { state: fresh }; }
 
     // ----- step 1: goals -----
     case 'pickGoal': {
@@ -2007,8 +2040,6 @@ function apply(state, action, content) {
       for (const s of seatsInGame(st)) if (!Object.keys(st.placed[s]).length) fillRoom(st, content, s);
       goTo(st, content, 'score');
       break;
-    case 'toFeedback': st.phase = 'feedback'; break;
-    case 'submitFeedback': st.feedback[seat] = { answers: p.answers ?? {}, at: action.at ?? Date.now() }; break;
   }
   return { state: st };
 }
@@ -2434,7 +2465,10 @@ const INK = 0x1e1e1e, PAPER = 0xfaf8f3, ACCENT = 0xe5263f;
 class AxonView {
   constructor(container) {
     this.container = container;
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    // Some browsers (often Firefox, on graphics drivers it doesn't trust) can't start WebGL.
+    // Without it there's no 3D view, but the plan and wall drawings still work, so say so and go on.
+    try { this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); }
+    catch { this.off = true; container.innerHTML = '<p class="hint" style="padding:1rem">The 3D view isn\'t available in this browser. The plan and wall drawings work as usual.</p>'; return; }
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(this.renderer.domElement);
     this.scene = new THREE.Scene();
@@ -2449,7 +2483,7 @@ class AxonView {
     this.raf = requestAnimationFrame(loop);
   }
 
-  dispose() { cancelAnimationFrame(this.raf); this.ro.disconnect(); this.renderer.dispose(); this.container.innerHTML = ''; }
+  dispose() { if (this.off) return; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.renderer.dispose(); this.container.innerHTML = ''; }
 
   resize() {
     const w = this.container.clientWidth || 300, h = this.container.clientHeight || 260;
@@ -2486,6 +2520,7 @@ class AxonView {
   setActiveWall(w) { if (w !== this.activeWall) { this.activeWall = w; this.t0 = performance.now(); } }
 
   update(st, content, nb) {
+    if (this.off) return;
     const room = st.room;
     this.H = room.H;
     this.span = Math.max(room.W, room.D, room.H) * 1.25;
@@ -2752,9 +2787,9 @@ const IDLE_MS = 40000; // long enough to read and think, short enough to catch s
 // [what this page is for, ...tips for when someone seems stuck]
 const TALK = {
   landing: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. To start, pick how you\'ll play.',
-    'Playing together in one room? "One computer" is the easiest way to begin.', 'If everyone has a phone, the new neighbor hosts and everyone else joins with a code.'],
+    'Playing together in one room? "One computer" is the easiest way to begin.', ...(window.claude ? ['If everyone has a phone, the new neighbor hosts and everyone else joins with a code.'] : [])],
   landingOffline: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. Press "Start a game" and pass this device around.',
-    'Everything you need is in this one file. No internet needed!', 'Feedback answers are saved on this device. Download them before you clear anything.'],
+    'Everything you need is in this one file. No internet needed!'],
   host: ['You\'re the new neighbor, so you host. Press "Make a game code", then share the four letters with your community so they can come over.',
     'Type your name first, so everyone knows who just moved in.'],
   join: ['Your new neighbor has a four-letter code. Type it in with your name, and you\'ll be at their door.',
@@ -2762,7 +2797,7 @@ const TALK = {
   waiting: ['You\'re in! While everyone arrives, think about what you keep in your own entry. The game starts when the new neighbor is ready.',
     'Waiting is part of moving day. Hang tight!'],
   setup: ['Let\'s plan the moving day. Choose which steps to play: each one is an exercise. Leave one out and I\'ll fill it in for you.',
-    'Short on time? Untick a step or two. The game fills in what you skip.', 'The feedback form at the end helps the people who made this game.'],
+    'Short on time? Untick a step or two. The game fills in what you skip.'],
   'goals:neighbor': ['Welcome to the neighborhood! First, what do you want your entry to do for you? Click a suggested goal to add it, or write your own.',
     'Try a personal goal too: something only your household would need.', 'You can click any of your goals to change its wording after your neighbors weigh in.',
     'Add a prompt at the bottom of the page to get your neighbors thinking.', 'When the goals feel right, press "I agree" in the bar at the top.'],
@@ -2785,8 +2820,6 @@ const TALK = {
     'Anything left in the toolbar counts against your score.', 'Done unpacking? Press "I agree" at the top.'],
   score: ['Moving day is done! Every room gets its own score. Goals in their own colours show what each room did for the new neighbor.',
     'Pick a row to see someone else\'s room in 3D.', 'Talk it over: who made a small room work? What would you do differently?'],
-  feedback: ['Thanks for helping your new neighbor settle in! Please fill out this short form. Skip any question you like.',
-    'There are no wrong answers. Short ones are fine.'],
 };
 
 const BEAR_SVG = `<svg viewBox="0 0 120 120" aria-hidden="true">
@@ -2878,227 +2911,83 @@ function bearFor(pageKey, on) {
 
 return { bearFor };
 })();
-// ---- src/v2/xlsx.js
-const __m_src_v2_xlsx_js = (() => {
-// A small .xlsx writer, so the feedback spreadsheet works with no internet and no library.
-// An .xlsx file is a zip of a few XML files; this writes them uncompressed ("stored").
-//   makeXLSX([{ name, rows: [[...], ...], widths: [..] }]) → Uint8Array
-const enc = new TextEncoder();
-const xml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+// ---- src/v2/citation.js
+const __m_src_v2_citation_js = (() => {
+// Made by scripts/cite.js from CITATION.cff. Don't edit by hand: edit CITATION.cff, then run `npm run cite`.
+const APA = "Thomas, I., Trueblood, C., & Nicewonger, T. (2026). The New Neighbor (Version 1.0.0) [Computer software]. https://github.com/ithomas25/arctic-entry-new-neighbor";
+const BIBTEX = "@software{thomas_2026_new_neighbor,\n  author  = {Thomas, Isabella and Trueblood, Curtis and Nicewonger, Todd},\n  title   = {The New Neighbor},\n  version = {1.0.0},\n  year    = {2026},\n  url     = {https://github.com/ithomas25/arctic-entry-new-neighbor}\n}";
 
-const colName = (i) => { let s = ''; for (i += 1; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
-
-function sheetXML({ rows, widths }) {
-  const cols = widths?.length ? `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>` : '';
-  const body = rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => {
-    const ref = `${colName(ci)}${ri + 1}`;
-    const head = ri === 0 ? ' s="1"' : '';
-    if (v == null || v === '') return '';
-    if (typeof v === 'number' && Number.isFinite(v)) return `<c r="${ref}"${head}><v>${v}</v></c>`;
-    return `<c r="${ref}" t="inlineStr"${head}><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
-  }).join('')}</row>`).join('');
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${body}</sheetData></worksheet>`;
-}
-
-function makeXLSX(sheets) {
-  const names = sheets.map((s) => s.name.replace(/[[\]:*?/\\]/g, ' ').slice(0, 31));
-  const files = [
-    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
-    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${xml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
-    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
-    ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>`],
-    ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXML(s)]),
-  ];
-  return zip(files.map(([n, t]) => [n, enc.encode(t)]));
-}
-
-// ---------- a minimal zip (no compression) ----------
-const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-const crc32 = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-
-function zip(entries) {
-  const parts = [], central = [];
-  let offset = 0;
-  for (const [name, data] of entries) {
-    const nm = enc.encode(name), crc = crc32(data);
-    const local = new DataView(new ArrayBuffer(30));
-    local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true); local.setUint16(6, 0x0800, true); local.setUint16(8, 0, true);
-    local.setUint16(10, 0, true); local.setUint16(12, 0x21, true); local.setUint32(14, crc, true);
-    local.setUint32(18, data.length, true); local.setUint32(22, data.length, true); local.setUint16(26, nm.length, true); local.setUint16(28, 0, true);
-    parts.push(new Uint8Array(local.buffer), nm, data);
-    const cd = new DataView(new ArrayBuffer(46));
-    cd.setUint32(0, 0x02014b50, true); cd.setUint16(4, 20, true); cd.setUint16(6, 20, true); cd.setUint16(8, 0x0800, true); cd.setUint16(10, 0, true);
-    cd.setUint16(12, 0, true); cd.setUint16(14, 0x21, true); cd.setUint32(16, crc, true); cd.setUint32(20, data.length, true); cd.setUint32(24, data.length, true);
-    cd.setUint16(28, nm.length, true); cd.setUint32(42, offset, true);
-    central.push(new Uint8Array(cd.buffer), nm);
-    offset += 30 + nm.length + data.length;
-  }
-  const cdSize = central.reduce((a, b) => a + b.length, 0);
-  const end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
-  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
-  const all = [...parts, ...central, new Uint8Array(end.buffer)];
-  const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0));
-  let p = 0; for (const a of all) { out.set(a, p); p += a.length; }
-  return out;
-}
-
-return { makeXLSX };
+return { APA, BIBTEX };
 })();
-// ---- src/v2/feedback.js
-const __m_src_v2_feedback_js = (() => {
-// The New Neighbor: the feedback form (a web version of "The New Neighbor — Feedback Sheet")
-// and the .xlsx export of everyone's answers.
-//   one  — pick one          many — pick any         text — a written answer
-//   grid — one choice per row, from the same columns
-// An option ending in ':' opens a box for the rest of the answer ("Something like one: …").
-const { makeXLSX } = __m_src_v2_xlsx_js;
+// ---- src/v2/credits.js
+const __m_src_v2_credits_js = (() => {
+// The New Neighbor: Credits & contact. Shown from the toolbar and at the end of the game,
+// and kept in one place so the landing page, the game and the offline file say the same thing.
+// Anything in [SQUARE BRACKETS] is still to be filled in by the project team.
+const { APA, BIBTEX } = __m_src_v2_citation_js;
+const REPO_URL = 'https://github.com/ithomas25/arctic-entry-new-neighbor';
+const PROJECT_URL = 'https://akcollaboratory.org';
 
-const SECTIONS = [
-  { title: 'About you (optional)', qs: [
-    { id: 'q1', n: 1, type: 'one', text: 'Which role did you play?', options: ['New neighbor', 'Community member', 'I watched'] },
-    { id: 'q2', n: 2, type: 'one', text: 'How did you play?', options: ['On my own phone or tablet', 'On a shared screen'] },
-    { id: 'q3', n: 3, type: 'one', text: 'Does your home have an Arctic entry?', options: ['Yes', 'No', 'Something like one:'] },
-  ] },
-  { title: 'The game overall', qs: [
-    { id: 'q4', n: 4, type: 'grid', text: 'Check one box for each line.', cols: ['Yes', 'Somewhat', 'No'], rows: [
-      'The game was easy to understand', 'The game was fun or interesting', 'The game felt like it was about my community', 'My ideas were heard',
-      'The drawings (plan, wall view, 3D view) made sense', 'The game was the right length', 'I would play it again or share it'] },
-    { id: 'q5', n: 5, type: 'text', text: 'What was the most confusing part?' },
-  ] },
-  { title: 'Each step', qs: [
-    { id: 'q6', n: 6, type: 'grid', text: 'For each step, check one box.', cols: ['Liked it', 'It was OK', "Didn't work for me", "Didn't play"], rows: ['1. Set goals', '2. Sort what comes in', '3. Orient your entry', '4. Design your entry', '5. Place everything', '6. Score'] },
-    { id: 'q7', n: 7, type: 'text', text: 'Which step was the most useful for talking about real entries? Why?' },
-    { id: 'q8', n: 8, type: 'text', text: "Was anything in the goals or items wrong, or not how it's done here?" },
-    { id: 'q9', n: 9, type: 'one', text: 'Did the score match what you think makes a good entry?', options: ['Yes', 'Partly', 'No'] },
-    { id: 'q9b', n: null, type: 'text', text: 'What does a good entry need that the score missed?' },
-  ] },
-  { title: 'Your entry', qs: [
-    { id: 'q10', n: 10, type: 'text', text: 'What does your own entry (or one you know) have that the game was missing?' },
-    { id: 'q11', n: 11, type: 'many', text: 'What do you wish worked better in your entry? Check any that apply.', options: ['Staying warm / keeping heat in the house', 'Storage space', 'Drying wet gear', 'Keeping food frozen or cool', 'Lighting', 'Flooring', 'The doors', 'Room for visitors', 'Something else:'] },
-    { id: 'q12', n: 12, type: 'text', text: 'If you could tell a real new neighbor one thing about entries here, what would it be?' },
-  ] },
-  { title: 'Anything else', qs: [
-    { id: 'q13', n: 13, type: 'text', text: 'What is one thing we should change before we play this with more people?' },
-    { id: 'q14', n: 14, type: 'one', text: 'Would you like to help test the next version?', options: ['Yes. The best way to reach me:', 'No thanks'] },
-  ] },
+const PEOPLE = [
+  { name: 'Isabella Thomas', role: 'Design & development', note: '[title / affiliation]' },
+  { name: 'Curtis Trueblood', role: 'Design & development', note: '[title / affiliation]' },
+  { name: 'Todd Nicewonger', role: 'Project supervisor', note: '[title / affiliation]' },
 ];
-const QUESTIONS = SECTIONS.flatMap((s) => s.qs);
 
-const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const opens = (o) => o.endsWith(':');
+const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. [NSF AWARD #]. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
 
-// The form, filled with any answers already given.
-function formHTML(answers = {}, prefill = {}) {
-  const a = { ...prefill, ...answers };
-  const q = (x) => {
-    const name = x.id;
-    const label = `<legend><b>${x.n ? `${x.n}. ` : ''}${esc(x.text)}</b></legend>`;
-    if (x.type === 'text') return `<fieldset class="fb-q"><label class="fb-text">${label.replace('legend', 'span').replace('/legend', '/span')}<textarea name="${name}" rows="2" maxlength="600">${esc(a[name] ?? '')}</textarea></label></fieldset>`;
-    if (x.type === 'one' || x.type === 'many') {
-      const sel = x.type === 'one' ? [a[name]] : a[name] ?? [];
-      return `<fieldset class="fb-q">${label}<div class="fb-opts">${x.options.map((o, i) => `<label class="fb-opt"><input type="${x.type === 'one' ? 'radio' : 'checkbox'}" name="${name}" value="${esc(o)}" ${sel.includes(o) ? 'checked' : ''}><span>${esc(o.replace(/:$/, ''))}</span>${opens(o) ? `<input type="text" class="fb-more" name="${name}_more_${i}" maxlength="200" value="${esc(a[`${name}_more_${i}`] ?? '')}" aria-label="${esc(o)}">` : ''}</label>`).join('')}</div></fieldset>`;
-    }
-    return `<fieldset class="fb-q">${label}<div class="table-wrap"><table class="fb-grid"><thead><tr><th></th>${x.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
-      <tbody>${x.rows.map((r, i) => `<tr><th scope="row">${esc(r)}</th>${x.cols.map((c) => `<td><input type="radio" name="${name}_${i}" value="${esc(c)}" aria-label="${esc(`${r}: ${c}`)}" ${a[`${name}_${i}`] === c ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table></div></fieldset>`;
-  };
-  return SECTIONS.map((s) => `<section class="fb-sec"><h3>${esc(s.title)}</h3>${s.qs.map(q).join('')}</section>`).join('');
+const CONTACT = '[PROJECT CONTACT]';
+
+const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+
+function creditsHTML() {
+  return `<h2>Credits &amp; contact</h2>
+    <h3>Made by</h3>
+    <ul class="credit-people">${PEOPLE.map((p) => `<li><b>${p.name}</b>: ${p.role}, ${p.note}</li>`).join('')}</ul>
+    <h3>Community partners and collaborators</h3>
+    <p>[TO BE WRITTEN WITH TODD]</p>
+    <h3>The project</h3>
+    <p>The New Neighbor is part of <b>Co-Designing Arctic Entryways</b>, a research project at the ${link(PROJECT_URL, 'AK Design Collaboratory')}.</p>
+    <h3>Funding</h3>
+    <p class="small">${FUNDING}</p>
+    <h3>Contact</h3>
+    <p>${CONTACT}</p>
+    <h3>Source</h3>
+    <p>The game's code and content are on GitHub: ${link(REPO_URL, 'arctic-entry-new-neighbor')}.</p>
+    <h3>How to cite</h3>
+    <p>If you use this work in your research, please cite the following:</p>
+    <p class="small"><b>APA</b> <button type="button" class="small" data-copy="apa">Copy</button></p>
+    <pre class="cite"><code>${esc(APA)}</code></pre>
+    <p class="small"><b>BibTeX</b> <button type="button" class="small" data-copy="bibtex">Copy</button></p>
+    <pre class="cite"><code>${esc(BIBTEX)}</code></pre>`;
+}
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+// Open Credits & contact in the page's dialog (from the game's toolbar, the score, or a footer).
+function showCredits() {
+  const dlg = document.getElementById('dialog');
+  dlg.innerHTML = `<form method="dialog" class="stack credits" data-raw>${creditsHTML()}<div class="row"><button class="primary" value="ok">Close</button></div></form>`;
+  if (!dlg.open) dlg.showModal();
 }
 
-// Read the form back into a flat answers object.
-function readForm(form) {
-  const fd = new FormData(form), out = {};
-  for (const x of QUESTIONS) {
-    if (x.type === 'text') { const v = String(fd.get(x.id) ?? '').trim(); if (v) out[x.id] = v; }
-    if (x.type === 'one') { const v = fd.get(x.id); if (v) out[x.id] = String(v); }
-    if (x.type === 'many') { const v = fd.getAll(x.id).map(String); if (v.length) out[x.id] = v; }
-    if (x.type === 'grid') x.rows.forEach((_, i) => { const v = fd.get(`${x.id}_${i}`); if (v) out[`${x.id}_${i}`] = String(v); });
-    if (x.options) x.options.forEach((o, i) => { if (!opens(o)) return; const v = String(fd.get(`${x.id}_more_${i}`) ?? '').trim(); if (v) out[`${x.id}_more_${i}`] = v; });
-  }
-  return out;
+// The footer: in full on the landing page, folded into one small line during a game.
+function footerHTML({ fold = false } = {}) {
+  const body = `<span>Isabella Thomas · Curtis Trueblood · Todd Nicewonger</span> · <span>Co-Designing Arctic Entryways, ${link(PROJECT_URL, 'AK Design Collaboratory')}</span> · <button type="button" class="linkish" data-credits>Credits</button> · ${link(REPO_URL, 'Source on GitHub')}`;
+  return fold ? `<details class="site-foot-fold" data-raw><summary>About this game</summary><p>${body}</p></details>` : `<p data-raw>${body}</p>`;
 }
 
-// One row per player, one column per question (grid questions get a column per line).
-function sheetRows(entries) {
-  const head = ['Game', 'Place', 'Player', 'Seat', 'Role in the game', 'Sent'];
-  const cols = [];
-  for (const x of QUESTIONS) {
-    const tag = x.n ? `Q${x.n}` : 'Q9';
-    if (x.type === 'grid') x.rows.forEach((r, i) => cols.push({ h: `${tag} ${r}`, get: (a) => a[`${x.id}_${i}`] ?? '' }));
-    else if (x.type === 'text') cols.push({ h: `${tag} ${x.text}`, get: (a) => a[x.id] ?? '' });
-    else {
-      const more = (a) => (x.options ?? []).map((o, i) => (opens(o) && a[`${x.id}_more_${i}`] ? `${o} ${a[`${x.id}_more_${i}`]}` : null)).filter(Boolean);
-      cols.push({ h: `${tag} ${x.text}`, get: (a) => { const v = x.type === 'many' ? a[x.id] ?? [] : a[x.id] ? [a[x.id]] : []; return v.map((o) => (opens(o) ? more(a).find((m) => m.startsWith(o)) ?? o : o)).join('; '); } });
-    }
-  }
-  return [[...head, ...cols.map((c) => c.h)], ...entries.map((e) => [e.game ?? '', e.place ?? '', e.name, e.seat, e.role, e.at ? new Date(e.at).toLocaleString() : '', ...cols.map((c) => c.get(e.answers))])];
-}
+// The Copy buttons and footer Credits links work wherever they appear.
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-credits]')) { showCredits(); return; }
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const text = b.dataset.copy === 'apa' ? APA : BIBTEX;
+  const done = (msg) => { b.textContent = msg; setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
+  navigator.clipboard?.writeText(text).then(() => done('Copied ✓'), () => done('Select and copy the text below'));
+  if (!navigator.clipboard) done('Select and copy the text below');
+});
 
-// One row per room: the score each player's entry earned in that game.
-function resultRows(results) {
-  return [['Game', 'Place', 'Date', 'Player', 'Role in the game', 'Room (ft)', 'Insulated', 'Volume score (ft³)', 'Goals met', 'Goals set', 'Points', 'Points possible', 'Things that did not fit'],
-    ...results.map((r) => [r.game, r.place ?? '', r.date ?? '', r.name, r.role, r.room, r.insulated ? 'Yes' : 'No', r.volumeScore, r.goalsMet, r.goals, r.points, r.max, r.unplaced ?? ''])];
-}
-
-// The workbook: answers, room results and the question list.
-function feedbackWorkbook(entries, results = []) {
-  const rows = sheetRows(entries);
-  const sheets = [{ name: 'Feedback', rows, widths: rows[0].map((h, i) => (i < 6 ? 16 : Math.min(48, Math.max(14, Math.round(String(h).length * 0.6))))) }];
-  if (results.length) sheets.push({ name: 'Game results', rows: resultRows(results), widths: [12, 16, 18, 16, 16, 12, 10, 14, 10, 10, 8, 10, 30] });
-  sheets.push({ name: 'Questions', rows: [['Question', 'Text'], ...QUESTIONS.map((x) => [x.n ? `Q${x.n}` : 'Q9 (follow-up)', x.text])], widths: [16, 90] });
-  return makeXLSX(sheets);
-}
-
-// Hand a file to the viewer: through the page's downloads permission on claude.ai, or as an
-// ordinary browser download anywhere else (including the offline file, with no internet).
-async function saveFile(data, filename, type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
-  const downloads = window.AE_OFFLINE ? null : await window.claude?.use?.('downloads').catch(() => null);
-  if (downloads) { await downloads.save({ filename, data }); return; }
-  const url = URL.createObjectURL(new Blob([data], { type }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: filename });
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
-
-return { SECTIONS, formHTML, readForm, sheetRows, resultRows, feedbackWorkbook, saveFile };
-})();
-// ---- src/v2/archive.js
-const __m_src_v2_archive_js = (() => {
-// The New Neighbor: feedback and room results kept on this device, across games, until someone
-// exports them. Offline (no internet, one shared device) this is the only copy, so it is saved
-// after every answer and survives closing the browser. Online it keeps a copy on the host's device.
-const KEY = 'nb-feedback-archive-v1';
-const empty = () => ({ entries: [], results: [] });
-
-function loadArchive() {
-  try { const a = JSON.parse(localStorage.getItem(KEY)); return a?.entries ? a : empty(); } catch { return empty(); }
-}
-
-// Add or replace this game's rows (one per player).
-function saveGame(game, entries, results) {
-  if (!game) return false;
-  const a = loadArchive();
-  const keep = (list, rows) => [...list.filter((x) => x.game !== game || !rows.some((r) => r.seat === x.seat)), ...rows];
-  a.entries = keep(a.entries, entries);
-  a.results = keep(a.results, results);
-  try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch { return false; }
-}
-
-function clearArchive() { try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } }
-
-function archiveSummary() {
-  const a = loadArchive();
-  return { answers: a.entries.length, games: new Set([...a.entries, ...a.results].map((x) => x.game)).size, rooms: a.results.length };
-}
-
-return { loadArchive, saveGame, clearArchive, archiveSummary };
+return { REPO_URL, PROJECT_URL, PEOPLE, FUNDING, CONTACT, creditsHTML, showCredits, footerHTML };
 })();
 // ---- src/v2/art.js
 const __m_src_v2_art_js = (() => {
@@ -3217,7 +3106,7 @@ const __m_src_v2_term_js = (() => {
 // It watches the page, so new text (dialogs, Bruno, toasts) follows too. Text players type,
 // and anything marked data-raw, is left alone.
 const WORD = /\b(an?\s+)?(arctic\s+)?(entryways|entryway|entries|entry|porches|porch)\b/gi;
-let words = null, key = '';
+let words = null, key = '', own = null;
 
 const plural = (w) => (/(s|x|ch|sh)$/i.test(w) ? `${w}es` : /[^aeiou]y$/i.test(w) ? `${w.slice(0, -1)}ies` : `${w}s`);
 function wordsFor(term) {
@@ -3235,6 +3124,10 @@ function fit(src, out) {
 
 function T(text) {
   if (!words || !text) return text;
+  // A word of the players' own can contain "entry" or "porch" ("cold porch"). Leave it as it is
+  // wherever it's already written, or each rewrite would grow it again ("cold cold porch"…).
+  const kept = [];
+  if (own) text = text.replace(own, (m) => `\u0001${kept.push(m) - 1}\u0002`);
   return text.replace(WORD, (m, article, arctic, w) => {
     const many = /ways$|ies$|ches$/i.test(w);
     let out = arctic ? words.full : words.short;
@@ -3245,7 +3138,7 @@ function T(text) {
     const a = /^[aeiou]/i.test(word) ? 'an' : 'a';
     const space = article.match(/\s+$/)[0];
     return `${article[0] === 'A' ? a[0].toUpperCase() + a.slice(1) : a}${space}${word}`;
-  });
+  }).replace(/\u0001(\d+)\u0002/g, (m, i) => kept[i]);
 }
 
 const written = new WeakMap();
@@ -3279,6 +3172,7 @@ function setTerm(term) {
   if (k === key) return false;
   key = k;
   words = wordsFor(term);
+  own = term?.key === 'custom' ? new RegExp(`\\b(?:${[...new Set([plural(words.full), words.full])].map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi') : null;
   if (!observer) {
     observer = new MutationObserver((list) => {
       for (const m of list) {
@@ -3459,8 +3353,7 @@ const { itemFront, planSVG, elevationSVG, onWall, alongFromU, fmtFt, NEAR_WALL }
 const { AxonView } = __m_src_v2_scene_js;
 const { showHelp, maybeHelp, rulesHTML, viewHelp, siteHelp } = __m_src_v2_help_js;
 const { bearFor } = __m_src_v2_bear_js;
-const { formHTML, readForm, feedbackWorkbook, saveFile } = __m_src_v2_feedback_js;
-const { loadArchive, saveGame, clearArchive, archiveSummary } = __m_src_v2_archive_js;
+const { showCredits, footerHTML } = __m_src_v2_credits_js;
 const { neighborHero } = __m_src_v2_art_js;
 const { setTerm, termWord } = __m_src_v2_term_js;
 const { WindView, sitePolys, housePlanPoly, planVector, windTravel, compassSVG, bearingName, bearingWords, exposure, BEARINGS } = __m_src_v2_wind_js;
@@ -3476,7 +3369,7 @@ const snap = (v) => Math.round(v * 2) / 2;
 const WALLS = ['North', 'East', 'South', 'West'];
 const WALL_NOTE = ['outside', 'side', 'house', 'side'];
 
-const G = { content: null, state: initialState(), ui: { seat: 0, screen: 'landing', wall: 0, sel: null, rot: 0, local: 2, steps: [...STEPS], feedback: true, fold: { spin: 0, tilt: 0, open: 0, busy: false }, proj: {} }, axon: null };
+const G = { content: null, state: initialState(), ui: { seat: 0, screen: 'landing', wall: 0, sel: null, rot: 0, local: 2, steps: [...STEPS], fold: { spin: 0, tilt: 0, open: 0, busy: false }, proj: {} }, axon: null };
 window.newNeighbor = G; // handy for debugging in the console
 
 // ---------- boot ----------
@@ -3493,6 +3386,7 @@ async function boot() {
     return;
   }
   G.render = render;
+  const foot = $('#site-foot'); if (foot) foot.innerHTML = footerHTML({ fold: true });
   // The agreement bar lives in the pinned header, in the same spot on every step.
   const ab = document.createElement('div');
   ab.id = 'agreebar';
@@ -3565,7 +3459,7 @@ function render() {
   document.documentElement.style.setProperty('--pinned-h', `${$('.pinned').offsetHeight}px`);
   // One way to play: Bruno's short version in the corner, and the full guide at each step.
   bearFor(st.phase === 'setup' ? key.split(':')[0] : st.phase === 'goals' || st.phase === 'sort' ? `${st.phase}:${role()}` : st.phase, true);
-  if (stepName(st, st.phase) && st.phase !== 'feedback' && (net.mode !== 'online' || net.seat != null)) maybeHelp(st.phase, role(), st.gameId);
+  if (stepName(st, st.phase) && (net.mode !== 'online' || net.seat != null)) maybeHelp(st.phase, role(), st.gameId);
 }
 
 function screenKey() {
@@ -3577,8 +3471,7 @@ function screenKey() {
   }
   if (st.phase === 'goals') return `goals:${role()}`;
   if (st.phase === 'sort') return `sort:${role()}`;
-  if (st.phase === 'feedback' && G.ui.peekScore) return 'score';
-  if (['orient', 'design', 'place', 'feedback'].includes(st.phase)) return `${st.phase}:${G.ui.seat}`;
+  if (['orient', 'design', 'place'].includes(st.phase)) return `${st.phase}:${G.ui.seat}`;
   return st.phase;
 }
 
@@ -3592,6 +3485,7 @@ function topBar() {
     <div class="toolbar">
       ${step ? '<button class="small help-q" data-act="help" title="What to do, and how to read the drawings">? Help</button>' : ''}
       <button class="small" data-act="drawings" title="Plans, elevations and axons explained">Drawings</button>
+      <button class="small ghost" data-act="credits" title="Who made this game, and how to reach us">Credits</button>
       ${net.mode === 'online' ? '<button class="small ghost" data-act="leave">Leave</button>' : ''}
       <button class="small ghost" data-act="home" title="Back to the page where you choose a version">⌂ Home</button>
     </div>`;
@@ -3679,27 +3573,17 @@ SCREENS.landing = {
     </div>
     ${OFFLINE ? `<div class="choice-grid offline-grid">
       ${choiceCard('Play on this device', 'Everyone shares this laptop or tablet and switches players with tabs, or one person plays every part. No internet needed.', '<div class="stack"><button class="primary" data-act="localSetup">Play together</button><button data-act="localSolo">Play on my own</button></div>')}
-      <div class="panel choice-card" id="archive-card"></div>
-    </div>` : `<div class="choice-grid">
-      ${choiceCard('Host a game', 'For the new neighbor. Make a game code, share it, and everyone joins from their own phone or computer.', '<button class="primary" data-act="host">Host as the new neighbor</button>')}
-      ${choiceCard('Join a game', 'For community members. Enter the code the new neighbor shares with you.', `<button class="primary" data-act="joinScreen" ${net.available ? '' : 'disabled'}>Join with a code</button>`)}
+    </div>` : `<div class="choice-grid ${net.available ? '' : 'offline-grid'}">
+      ${net.available ? `${choiceCard('Host a game', 'For the new neighbor. Make a game code, share it, and everyone joins from their own phone or computer.', '<button class="primary" data-act="host">Host as the new neighbor</button>')}
+      ${choiceCard('Join a game', 'For community members. Enter the code the new neighbor shares with you.', `<button class="primary" data-act="joinScreen" ${net.available ? '' : 'disabled'}>Join with a code</button>`)}` : ''}
       ${choiceCard('One computer', 'Everyone shares this screen and switches players with tabs. Or play on your own, with every tool on one screen.', '<div class="stack"><button class="primary" data-act="localSetup">Play together</button><button data-act="localSolo">Play on my own</button></div>')}
     </div>
-    ${net.available ? '' : '<p class="notice" style="margin-top:1rem">Hosting and joining work when this page is opened from its claude.ai link by people signed in with access to it. Here, only one-computer play is available.</p>'}`}
+`}
     <details class="panel rules" open style="margin-top:1rem"><summary><h2 style="display:inline">How it plays</h2></summary>${rulesHTML()}
       <p class="small"><button class="small" data-act="drawings">How to read the drawings</button></p></details>
   </div>`,
-  update: () => { if ($('#archive-card')) $('#archive-card').innerHTML = archiveHTML(); },
 };
 
-// What's saved on this device, with the buttons to take it off (offline, this is the only copy).
-function archiveHTML() {
-  const a = archiveSummary();
-  return `<h2>Saved on this device</h2>
-    <p class="hint">${a.answers || a.rooms ? `<b>${a.answers}</b> feedback answer${a.answers === 1 ? '' : 's'} and <b>${a.rooms}</b> room score${a.rooms === 1 ? '' : 's'} from <b>${a.games}</b> game${a.games === 1 ? '' : 's'}. They stay here, even with the browser closed, until you clear them.` : 'Nothing yet. Feedback and scores from each game are saved here, on this device, as you play.'}</p>
-    <div class="choice-go stack"><button class="primary" data-act="downloadArchive" ${a.answers || a.rooms ? '' : 'disabled'}>⤓ Download everything (.xlsx)</button>
-      ${a.answers || a.rooms ? '<button class="ghost small" data-act="clearArchive">Clear saved answers…</button>' : ''}</div>`;
-}
 // One look for every "choose one" box: same size, title, text, and the button at the bottom.
 const choiceCard = (title, text, action) => `<div class="panel choice-card"><h2>${title}</h2><p class="hint">${text}</p><div class="choice-go">${action}</div></div>`;
 
@@ -3761,7 +3645,6 @@ SCREENS.setup = {
       <div class="panel stack" data-raw><h2>What do you call it?</h2>
         <p class="hint">The room between outside and the house has many names. The game uses yours everywhere.</p>
         <div class="term-grid" id="term-grid"></div></div>
-      <div class="panel stack"><label>Where are you playing? <span class="hint">(optional: it labels this game's feedback and scores)</span><input type="text" id="place" maxlength="80" value="${esc(G.ui.place ?? '')}" placeholder="e.g. Kotzebue community hall"></label></div>
       <div class="panel stack"><h2>Steps for this session</h2>
         <p class="hint">Choose the exercises to play. The game fills in any step you leave out, so the later steps still have something to work with. The score is always last.</p>
         <div class="step-grid" id="step-grid"></div>
@@ -3779,12 +3662,11 @@ SCREENS.setup = {
     sg.innerHTML = [...STEPS.map((s, i) => {
       const on = G.ui.steps.includes(s);
       return `<button class="step-card ${on ? 'on' : ''}" data-act="toggleStep" data-arg="${s}" aria-pressed="${on}"><span class="step-check">${on ? '✓' : ''}</span><span class="step-n">Step ${i + 1}</span><b>${STEP_TITLES[s]}</b><span class="hint">${STEP_BLURBS[s]}</span></button>`;
-    }), `<div class="step-card fixed"><span class="step-check">✓</span><span class="step-n">Step ${G.ui.steps.length + 1}</span><b>${STEP_TITLES.score}</b><span class="hint">Every player's room gets its own score. Always played.</span></div>`,
-    `<button class="step-card ${G.ui.feedback ? 'on' : ''}" data-act="toggleFeedback" aria-pressed="${G.ui.feedback}"><span class="step-check">${G.ui.feedback ? '✓' : ''}</span><span class="step-n">After the score</span><b>Feedback form</b><span class="hint">Everyone fills out a short form. You download the answers as a spreadsheet.</span></button>`].join('');
+    }), `<div class="step-card fixed"><span class="step-check">✓</span><span class="step-n">Step ${G.ui.steps.length + 1}</span><b>${STEP_TITLES.score}</b><span class="hint">Every player's room gets its own score. Always played.</span></div>`].join('');
     const tm = G.ui.term ?? { key: 'entryway' };
     $('#term-grid').innerHTML = [['entryway', 'Arctic entryway'], ['porch', 'Arctic porch']].map(([k, label]) => `<button class="mode-card ${tm.key === k ? 'on' : ''}" data-act="pickTerm" data-arg="${k}" aria-pressed="${tm.key === k}"><b>${label}</b></button>`).join('')
       + `<label class="mode-card ${tm.key === 'custom' ? 'on' : ''}"><b>Your own word</b><input type="text" id="term-word" data-change="termWord" maxlength="30" placeholder="e.g. mudroom, qanisaq" value="${esc(tm.key === 'custom' ? tm.word : '')}"></label>`;
-    $('#step-count').textContent = `${G.ui.steps.length} of ${STEPS.length} steps, plus the score${G.ui.feedback ? ' and the feedback form' : ''}.`;
+    $('#step-count').textContent = `${G.ui.steps.length} of ${STEPS.length} steps, plus the score.`;
     if (net.mode === 'online') {
       $('#start-btn').disabled = !joined.length || !G.ui.steps.length;
       $('#start-hint').textContent = joined.length ? `${joined.length} community member${joined.length > 1 ? 's' : ''} ready` : 'Waiting for at least one person to join';
@@ -4437,7 +4319,6 @@ SCREENS.score = {
   mount: () => { G.axon = new AxonView($('#axon')); },
   update: () => {
     const st = G.state, nb = G.content.nb;
-    archiveThisGame();
     const rows = allScores();
     const seat = G.ui.scoreSeat ?? G.ui.seat;
     const view = roomView(st, seat);
@@ -4505,38 +4386,11 @@ SCREENS.score = {
         ${sc.doorPenalty ? row(`Outside door ${sc.doorWind === 'storm' ? 'facing into' : 'side-on to'} the storm`, `−${sc.doorPenalty}`) : ''}
         ${row('Points', `${sc.total} of ${sc.max}`, 'total')}
       </table></details>
-      <div class="row">${st.phase === 'feedback' ? '<button class="primary" data-act="backToScore">← Back to the feedback form</button>' : st.feedbackOn ? (leads() ? '<button class="primary" data-act="toFeedback">On to the feedback form →</button>' : '<span class="hint">The new neighbor will open the feedback form next.</span>') : ''}
-        ${leads() ? `<button class="${st.feedbackOn ? '' : 'primary'}" data-act="playAgain">Play again</button>` : ''}<button class="ghost" data-act="home">⌂ Home</button></div>
+      <div class="row">${leads() ? '<button class="primary" data-act="playAgain">Play again</button>' : ''}<button data-act="credits">Credits &amp; contact</button><button class="ghost" data-act="home">⌂ Home</button></div>
     </div>`;
     $('#score-side').innerHTML = `<div class="panel stack"><h3>What the score rewards</h3><p class="small"><b>Goals:</b> ${nb.points.goalMet} points for each goal whose things all found a place.</p><p class="small"><b>Efficiency:</b> up to ${nb.points.efficiencyMax} points for a room sized to what it holds. Too big, and empty storage space adds up. Too small, and things don't fit.</p><p class="small">Keeping the passage open matters most: blocking it costs the whole clear space again.</p></div>`;
   },
 };
-
-// This game's feedback answers and room results, as spreadsheet rows.
-function gameRows() {
-  const st = G.state;
-  const base = { game: st.gameId, place: st.place };
-  const entries = seatsInGame(st).filter((s) => st.feedback[s]).map((s) => ({ ...base, name: playerName(st, s), seat: s, role: s === NEIGHBOR ? 'New neighbor' : 'Community', at: st.feedback[s].at, answers: st.feedback[s].answers }));
-  const results = seatsInGame(st).every((x) => st.rooms[x]) ? allScores().map(({ seat, sc }) => ({ ...base, date: st.date, seat, name: playerName(st, seat), role: seat === NEIGHBOR ? 'New neighbor' : 'Community',
-    room: `${st.rooms[seat].W} × ${st.rooms[seat].D}`, insulated: st.rooms[seat].insulated, volumeScore: sc.volumeScore, goalsMet: sc.goals.filter((g) => g.met).length, goals: sc.goals.length,
-    points: sc.total, max: sc.max, unplaced: sc.unplaced.map((u) => def(u).name).join(', ') })) : [];
-  return { entries, results };
-}
-
-// Keep a copy of this game's results and answers on this device: always offline, and on the
-// new neighbor's (the host's) device online.
-function archiveThisGame() {
-  if (!G.state.gameId || (net.mode === 'online' && net.seat !== NEIGHBOR)) return;
-  const { entries, results } = gameRows();
-  saveGame(G.state.gameId, entries, results);
-}
-
-async function download(el, bytes, filename) {
-  if (el) el.disabled = true;
-  try { await saveFile(bytes, filename); toast('The spreadsheet is ready.'); }
-  catch (e) { toast(e?.code === 'declined' ? 'Download cancelled.' : e?.message ?? "The download didn't work."); }
-  finally { if (el) el.disabled = false; }
-}
 
 // A goal's colour: its category's for suggested goals, its kind's for goals players wrote.
 function goalColor(g) {
@@ -4544,33 +4398,6 @@ function goalColor(g) {
   if (g.src === 'custom') return nb.goalKinds[g.kind]?.color ?? '#999';
   return nb.categories[g.category]?.color ?? '#E79AB4';
 }
-
-// ---------- after the score: feedback ----------
-SCREENS.feedback = {
-  skel: () => {
-    const st = G.state, seat = G.ui.seat;
-    const mine = st.feedback[seat]?.answers;
-    const prefill = { q1: seat === NEIGHBOR ? 'New neighbor' : 'Community member', q2: net.mode === 'online' ? 'On my own phone or tablet' : 'On a shared screen' };
-    return `<div class="fb-wrap">
-      <div class="panel stack"><h2>The New Neighbor: feedback</h2>
-        <p>Thank you for playing${net.mode === 'local' ? `, ${esc(playerName(st, seat))}` : ''}! Your answers help us make this game better. Skip any question you like.</p>
-        ${net.mode === 'local' ? '<p class="hint">On one computer, each player fills out the form on their own tab above.</p>' : ''}
-        <div id="fb-status"></div></div>
-      <form class="panel stack fb-form" data-form="feedback">${formHTML(mine, prefill)}
-        <div class="row"><button class="primary" type="submit">${mine ? 'Update my answers' : 'Send my answers'}</button><span class="hint" id="fb-sent"></span></div></form>
-    </div>`;
-  },
-  update: () => {
-    const st = G.state;
-    archiveThisGame();
-    const done = seatsInGame(st).filter((s) => st.feedback[s]);
-    $('#fb-sent').textContent = st.feedback[G.ui.seat] ? 'Sent. You can still change your answers.' : '';
-    $('#fb-status').innerHTML = `<div class="agree-list">${seatsInGame(st).map((s) => `<span class="${st.feedback[s] ? 'yes' : ''}">${st.feedback[s] ? '✓ ' : ''}${esc(playerName(st, s))}</span>`).join('')}</div>
-      <p class="small">${done.length} of ${seatsInGame(st).length} have sent their answers.</p>
-      ${leads() ? `<div class="row"><button class="game1" data-act="downloadFeedback">⤓ This game's answers and scores (.xlsx)</button><button class="ghost" data-act="backToScore">See the scores</button></div>
-        <div class="saved-note"><b>Saved on this device.</b> ${(() => { const a = archiveSummary(); return `${a.answers} answer${a.answers === 1 ? '' : 's'} from ${a.games} game${a.games === 1 ? '' : 's'} so far.`; })()} Every answer is kept here as soon as it's sent, even if the browser closes. <button class="small" data-act="downloadArchive">⤓ Everything on this device (.xlsx)</button></div>` : '<button class="ghost small" data-act="backToScore">See the scores</button>'}`;
-  },
-};
 
 // ---------- the pinned toolbar ----------
 function ribbon() {
@@ -4604,6 +4431,7 @@ async function copyText(text, label) {
 const ACTS = {
   home: async () => { if (G.state.phase !== 'setup' && net.mode === 'local' && !(await confirm2('Leave this game and go back to the home page? This game will be lost.', 'Go home'))) return; goHome(); },
   help: () => showHelp(G.state.phase, role()),
+  credits: () => showCredits(),
   drawings: () => showHelp(stepName(G.state, G.state.phase) ? G.state.phase : 'place', role(), { tab: 'drawings' }),
   seat: (a) => { G.ui.seat = Number(a); G.ui.sel = null; G.ui.pendingFix = null; G.ui.scoreSeat = null; render(); },
   landing: () => { G.ui.screen = 'landing'; render(); },
@@ -4644,10 +4472,9 @@ const ACTS = {
       for (const s of community) names[s] = G.ui.names?.[s] || `Neighbor ${s}`;
       if (G.ui.solo) names[1] = G.ui.soloName || 'Community member';
     }
-    G.ui.place = $('#place')?.value.trim() ?? G.ui.place ?? '';
     const now = new Date();
     const gameId = `${now.toISOString().slice(0, 10)}-${Math.random().toString(36).slice(2, 6)}`;
-    dispatch('start', { community, names, steps: G.ui.steps, feedback: G.ui.feedback, place: G.ui.place, gameId, date: now.toLocaleString(), solo: !!G.ui.solo && net.mode !== 'online', term: G.ui.term }, NEIGHBOR);
+    dispatch('start', { community, names, steps: G.ui.steps, gameId, date: now.toLocaleString(), solo: !!G.ui.solo && net.mode !== 'online', term: G.ui.term }, NEIGHBOR);
     if (G.state.solo) { G.ui.seat = 1; render(); } // the lone player sits in the community
   },
   storm: (a) => dispatch('setStorm', { deg: Number(a) }),
@@ -4656,7 +4483,6 @@ const ACTS = {
   nextSide: () => { const x = siteOf(), side = (x.side + 1) % 4; dispatch('setSite', { ...x, side, t: sideLen(side) / 2 }); },
   localSolo: () => { G.ui.solo = true; G.ui.screen = 'setup'; render(); },
   pickTerm: (a) => { saveSetup(); G.ui.term = { key: a }; render(); },
-  toggleFeedback: () => { G.ui.feedback = !G.ui.feedback; render(); },
   viewHelp: (a) => (a === 'site' ? siteHelp() : viewHelp(a)),
   pickGoal: (a) => dispatch('pickGoal', { id: a, kind: G.ui.goalKind?.[G.ui.seat] }),
   pickKind: (a) => { G.ui.goalKind ??= {}; G.ui.goalKind[G.ui.seat] = a; render(); },
@@ -4689,15 +4515,6 @@ const ACTS = {
   rotateItem: () => rotatePlaced(),
   unplaceSel: () => { const u = G.ui.sel; G.ui.sel = null; dispatch('unplace', { uid: u }); },
   scoreSeat: (a) => { G.ui.scoreSeat = Number(a); render(); },
-  toFeedback: () => dispatch('toFeedback'),
-  backToScore: () => { G.ui.peekScore = !G.ui.peekScore; render(); },
-  downloadFeedback: (a, el) => { const { entries, results } = gameRows(); return download(el, feedbackWorkbook(entries, results), `new-neighbor-feedback-${G.state.gameId || 'game'}.xlsx`); },
-  downloadArchive: (a, el) => { const ar = loadArchive(); return download(el, feedbackWorkbook(ar.entries, ar.results), `new-neighbor-feedback-all-${new Date().toISOString().slice(0, 10)}.xlsx`); },
-  clearArchive: async () => {
-    const a = archiveSummary();
-    if (!(await confirm2(`Delete the ${a.answers} answers and ${a.rooms} room scores saved on this device? Download them first: this can't be undone.`, 'Delete them'))) return;
-    clearArchive(); toast('Cleared.'); render();
-  },
   playAgain: () => { G.ui.fold = { spin: 0, tilt: 0, open: 0, busy: false }; G.ui.proj = {}; G.ui.scoreSeat = null; dispatch('playAgain'); },
 };
 
@@ -4727,7 +4544,6 @@ function confirm2(message, okLabel = 'Yes') {
 function saveSetup() {
   saveNames();
   const sn = document.getElementById('solo-name'); if (sn) G.ui.soloName = sn.value.trim();
-  const pl = document.getElementById('place'); if (pl) G.ui.place = pl.value.trim();
 }
 
 function saveNames() {
@@ -4840,7 +4656,6 @@ document.addEventListener('submit', (e) => {
     const kind = G.ui.goalKind?.[G.ui.seat];
     if (dispatch('addGoal', { name: $('#goal-name').value, blurb: $('#goal-blurb').value, kind })) { $('#goal-name').value = ''; $('#goal-blurb').value = ''; }
   }
-  if (k === 'feedback') { if (dispatch('submitFeedback', { answers: readForm(f) })) toast('Thank you! Your answers are in.'); return; }
   if (k === 'addPrompt') { if (dispatch('addPrompt', { text: $('#prompt-text').value })) $('#prompt-text').value = ''; }
 });
 

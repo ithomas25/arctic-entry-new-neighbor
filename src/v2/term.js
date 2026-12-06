@@ -4,7 +4,7 @@
 // It watches the page, so new text (dialogs, Bruno, toasts) follows too. Text players type,
 // and anything marked data-raw, is left alone.
 const WORD = /\b(an?\s+)?(arctic\s+)?(entryways|entryway|entries|entry|porches|porch)\b/gi;
-let words = null, key = '';
+let words = null, key = '', own = null;
 
 const plural = (w) => (/(s|x|ch|sh)$/i.test(w) ? `${w}es` : /[^aeiou]y$/i.test(w) ? `${w.slice(0, -1)}ies` : `${w}s`);
 function wordsFor(term) {
@@ -22,6 +22,10 @@ function fit(src, out) {
 
 export function T(text) {
   if (!words || !text) return text;
+  // A word of the players' own can contain "entry" or "porch" ("cold porch"). Leave it as it is
+  // wherever it's already written, or each rewrite would grow it again ("cold cold porch"…).
+  const kept = [];
+  if (own) text = text.replace(own, (m) => `\u0001${kept.push(m) - 1}\u0002`);
   return text.replace(WORD, (m, article, arctic, w) => {
     const many = /ways$|ies$|ches$/i.test(w);
     let out = arctic ? words.full : words.short;
@@ -32,7 +36,7 @@ export function T(text) {
     const a = /^[aeiou]/i.test(word) ? 'an' : 'a';
     const space = article.match(/\s+$/)[0];
     return `${article[0] === 'A' ? a[0].toUpperCase() + a.slice(1) : a}${space}${word}`;
-  });
+  }).replace(/\u0001(\d+)\u0002/g, (m, i) => kept[i]);
 }
 
 const written = new WeakMap();
@@ -66,6 +70,7 @@ export function setTerm(term) {
   if (k === key) return false;
   key = k;
   words = wordsFor(term);
+  own = term?.key === 'custom' ? new RegExp(`\\b(?:${[...new Set([plural(words.full), words.full])].map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi') : null;
   if (!observer) {
     observer = new MutationObserver((list) => {
       for (const m of list) {

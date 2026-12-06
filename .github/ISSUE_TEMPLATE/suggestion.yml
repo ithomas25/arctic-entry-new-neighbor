@@ -1,0 +1,16 @@
+name: Suggestion
+description: An idea to make the game or this repository better.
+title: "Idea: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please **don't include names, emails or other personal information**: issues may become public.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+      description: What would you change, and why?
+    validations:
+      required: true

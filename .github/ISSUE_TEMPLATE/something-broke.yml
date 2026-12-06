@@ -1,0 +1,42 @@
+name: Something broke
+description: The game didn't work the way it should.
+title: "Broke: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for letting us know. Please **don't include names, emails or anything players typed**: issues may become public.
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options: [Chrome, Firefox, Safari, Edge, Other or not sure]
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: For example "Windows laptop", "iPad", "Android tablet", "Mac".
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: Which version?
+      options: [The website, The offline file, Not sure]
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step?
+      options: [Landing page or setup, 1. Set goals, 2. Sort what comes in, 3. Orient, 4. Design, 5. Place, 6. Score, Credits or help, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. A screenshot helps (check it shows no one's name first).
+    validations:
+      required: true

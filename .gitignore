@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# What Git should NOT save in this repository
+#
+# Anything matching a line below stays on your own computer and is never
+# committed or pushed. Lines starting with "#" are notes; "/" at the end means
+# a folder; "*" means "anything".
+#
+# Two kinds of things are left out:
+#   1. Clutter: downloaded tools, test output, system and editor files.
+#   2. RESEARCH PRIVACY: anything a participant typed or that came out of a
+#      play session. Participant responses must never be committed, not
+#      even to a private repository. See docs/DATA-HANDLING.md.
+#
+# Everything the game needs (content/, src/, index.html, styles.css,
+# offline/new-neighbor-offline.html, package.json, package-lock.json,
+# scripts/, docs/ including screenshots, .github/, README.md, LICENSE,
+# CONTRIBUTORS.md, CITATION.cff) must stay IN. Don't add rules that would
+# catch them.
+# ---------------------------------------------------------------------------
+
+# --- 1. Clutter ---------------------------------------------------------------
+
+# Tools downloaded by "npm install" (recreated from package-lock.json)
+node_modules/
+
+# Test and screenshot-run output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE folders
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Secrets: keys, passwords, local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# --- 2. Research privacy: participant data ----------------------------------
+
+# Spreadsheets exported from play sessions
+*.xlsx
+*.xls
+*.csv
+
+# Exported feedback or session data, in any form
+*feedback*.json
+feedback-exports/
+session-data/

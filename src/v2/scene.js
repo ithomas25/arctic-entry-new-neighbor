@@ -8,7 +8,10 @@ const INK = 0x1e1e1e, PAPER = 0xfaf8f3, ACCENT = 0xe5263f;
 export class AxonView {
   constructor(container) {
     this.container = container;
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    // Some browsers (often Firefox, on graphics drivers it doesn't trust) can't start WebGL.
+    // Without it there's no 3D view, but the plan and wall drawings still work, so say so and go on.
+    try { this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); }
+    catch { this.off = true; container.innerHTML = '<p class="hint" style="padding:1rem">The 3D view isn\'t available in this browser. The plan and wall drawings work as usual.</p>'; return; }
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(this.renderer.domElement);
     this.scene = new THREE.Scene();
@@ -23,7 +26,7 @@ export class AxonView {
     this.raf = requestAnimationFrame(loop);
   }
 
-  dispose() { cancelAnimationFrame(this.raf); this.ro.disconnect(); this.renderer.dispose(); this.container.innerHTML = ''; }
+  dispose() { if (this.off) return; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.renderer.dispose(); this.container.innerHTML = ''; }
 
   resize() {
     const w = this.container.clientWidth || 300, h = this.container.clientHeight || 260;
@@ -60,6 +63,7 @@ export class AxonView {
   setActiveWall(w) { if (w !== this.activeWall) { this.activeWall = w; this.t0 = performance.now(); } }
 
   update(st, content, nb) {
+    if (this.off) return;
     const room = st.room;
     this.H = room.H;
     this.span = Math.max(room.W, room.D, room.H) * 1.25;

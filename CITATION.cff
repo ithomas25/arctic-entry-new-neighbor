@@ -1,0 +1,27 @@
+# How to cite this work. GitHub reads this file to show a "Cite this repository" button.
+# After editing it, run `npm run cite` to update the citations in README.md and the game.
+#
+# Still to fill in (left out, not blank, because GitHub rejects a placeholder in these fields):
+#   license: [TBD]   add the SPDX id once decided, e.g. "AGPL-3.0-only" or "Apache-2.0"
+#   doi:             add once a DOI is minted (e.g. through Zenodo)
+#   affiliation:     add under each author: "[title / affiliation]"
+cff-version: 1.2.0
+message: "If you use this work in your research, please cite it as below."
+type: software
+title: "The New Neighbor"
+abstract: "A co-design game about the arctic entryway, played on one shared screen. Part of the Co-Designing Arctic Entryways project at the AK Design Collaboratory."
+authors:
+  - given-names: "Isabella"
+    family-names: "Thomas"
+  - given-names: "Curtis"
+    family-names: "Trueblood"
+  - given-names: "Todd"
+    family-names: "Nicewonger"
+version: "1.0.0"
+date-released: "2026-12-04"
+repository-code: "https://github.com/ithomas25/arctic-entry-new-neighbor"
+url: "https://akcollaboratory.org"
+keywords:
+  - co-design
+  - arctic entryway
+  - game

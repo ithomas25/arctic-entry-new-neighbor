@@ -749,26 +749,6 @@ body.nb .delta.worse { color: var(--bad); }
 .vlegend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; border: 1px solid var(--line-strong); }
 .math summary { cursor: pointer; font-size: .9rem; }
 
-/* Feedback form */
-.fb-wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: .9rem; }
-.fb-wrap .panel + .panel { margin-top: 0; }
-.fb-sec { border-top: 4px solid var(--g2); padding-top: .6rem; }
-.fb-sec + .fb-sec { margin-top: 1rem; }
-.fb-q { border: 0; padding: 0; margin: .7rem 0; }
-.fb-q legend, .fb-text > span { margin-bottom: .35rem; display: block; }
-.fb-text { display: flex; flex-direction: column; }
-.fb-opts { display: grid; gap: .3rem; }
-.fb-opt { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; min-height: 40px; padding: .2rem .5rem; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); cursor: pointer; }
-.fb-opt:has(input:checked) { border-color: var(--g2); background: #E8F7F8; }
-.fb-opt input[type=radio], .fb-opt input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--g1); }
-.fb-more { flex: 1; min-width: 160px; min-height: 36px; padding: .25rem .5rem; }
-table.fb-grid { border-collapse: collapse; width: 100%; font-size: .9rem; }
-table.fb-grid th, table.fb-grid td { border: 1px solid var(--line); padding: .35rem .45rem; }
-table.fb-grid thead th { background: var(--chip); font-weight: 500; font-size: .8rem; }
-table.fb-grid tbody th { text-align: left; font-weight: 400; }
-table.fb-grid td { text-align: center; }
-table.fb-grid input { width: 20px; height: 20px; accent-color: var(--g1); }
-
 /* The helper bear */
 .bear { position: fixed; left: 12px; bottom: 12px; z-index: 60; display: flex; align-items: flex-end; gap: .4rem; max-width: min(380px, calc(100vw - 24px)); pointer-events: none; }
 .bear[hidden] { display: none; }

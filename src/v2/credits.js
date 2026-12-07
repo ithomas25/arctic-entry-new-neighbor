@@ -11,7 +11,7 @@ export const PEOPLE = [
   { name: 'Todd Nicewonger', role: 'Project supervisor' },
 ];
 
-export const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. [NSF AWARD #]. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
+export const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. GR1172. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
 
 export const CONTACT = '[PROJECT CONTACT]';
 

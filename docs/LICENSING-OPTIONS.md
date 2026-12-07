@@ -112,7 +112,7 @@ Questions for the research team to consider, before choosing a content license:
 ## 7. Funder and university requirements
 
 - `[Todd: NSF Arctic research archiving / open-access requirements]`
-- Award number for the acknowledgment: `[NSF AWARD #]`
+- Award number for the acknowledgment: GR1172
 - PSU intellectual-property policy: who holds copyright in the code and content? `[Question for legal]`
 
 ## 8. Questions to bring to legal

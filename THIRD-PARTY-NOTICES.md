@@ -6,8 +6,8 @@ its license, and how the game uses it. (The game's own license is still to be de
 
 | What | Version | License | How it's used | Shipped in this repo? |
 |---|---|---|---|---|
-| [three.js](https://threejs.org) | r160 (0.160.0) | MIT | Draws the turning 3D view of the room | **Yes**: inside `offline/new-neighbor-offline.html`. The web version loads it from the jsDelivr CDN. |
-| [IBM Plex](https://github.com/IBM/plex) fonts (Sans, Serif, Mono) | via Google Fonts | SIL Open Font License 1.1 | The game's typefaces | **No**: the web version loads them from Google Fonts; the offline file uses the device's own fonts. |
+| [three.js](https://threejs.org) | r160 (0.160.0) | MIT | Draws the turning 3D view of the room | **Yes**: `vendor/three/` (served by the web version) and inside `offline/new-neighbor-offline.html`. |
+| [IBM Plex](https://github.com/IBM/plex) fonts (Sans, Serif, Mono) | Fontsource 5.3 builds; only the weights used (Sans 400/500/600, Serif 400/500, Mono 400/500), Latin and Latin Extended | SIL Open Font License 1.1 | The game's typefaces | **Yes**: `vendor/fonts/`, served by the web version. The offline file uses the device's own fonts. |
 | [Playwright](https://playwright.dev) | 1.63.0 | Apache 2.0 | Development only: takes the screenshots and runs the playthrough tests | **No**: installed by `npm install`, never part of the game. |
 
 **Written for this project, not third-party:** all of the game's code in `src/` and `scripts/`.
@@ -48,8 +48,8 @@ THE SOFTWARE.
 ## IBM Plex: SIL Open Font License 1.1
 
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex". Licensed under the SIL Open Font
-License, Version 1.1: <https://openfontlicense.org>. The fonts are not redistributed here;
-they are served to players' browsers by Google Fonts.
+License, Version 1.1: <https://openfontlicense.org>. The font files in `vendor/fonts/` are
+redistributed unmodified, with the full license text in `vendor/fonts/OFL.txt`.
 
 ## Playwright: Apache License 2.0
 

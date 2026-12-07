@@ -2,15 +2,14 @@
 //
 // The game is opened at http://game.test/, an address that only exists inside the test
 // browser: every request to it is answered straight from the files in this folder, so no
-// web server is needed. three.js (normally fetched from a CDN) comes from node_modules, and
-// every other outside request (Google Fonts) is blocked, so the scripts run with no internet.
+// web server is needed. three.js and the fonts are served from this site too (vendor/), and
+// every outside request is blocked, so the scripts run with no internet.
 const fs = require('fs');
 const path = require('path');
 const { chromium, firefox, webkit } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const THREE = path.join(ROOT, 'node_modules', 'three', 'build', 'three.module.js');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 const BROWSERS = { chromium, firefox, webkit };
 const SITE = 'http://game.test/';
 
@@ -29,7 +28,6 @@ async function open(browserName = 'chromium', { touch = false, scale = 1, seed =
       if (!file.startsWith(ROOT) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: 'Not found' });
       return route.fulfill({ body: fs.readFileSync(file), contentType: TYPES[path.extname(file)] ?? 'application/octet-stream' });
     }
-    if (url.host === 'cdn.jsdelivr.net' && url.pathname.endsWith('/three.module.js')) return route.fulfill({ body: fs.readFileSync(THREE), contentType: 'text/javascript' });
     return route.abort();
   });
   const page = await context.newPage();

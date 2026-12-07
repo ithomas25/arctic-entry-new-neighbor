@@ -22,11 +22,11 @@ Code and content can be licensed **separately** (see section 5).
 
 **No.** Details are in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 
-- **three.js (MIT)** is shipped inside the offline file. MIT is permissive and can be combined
+- **three.js (MIT)** is shipped in `vendor/three/` and inside the offline file. MIT is permissive and can be combined
   with every option below, including the GPL family. Its one condition: keep its copyright and
   license notice (already done in THIRD-PARTY-NOTICES.md).
-- **IBM Plex fonts (SIL OFL 1.1)** are loaded from Google Fonts, not shipped. Even if they were
-  bundled, the OFL allows that alongside software under any license.
+- **IBM Plex fonts (SIL OFL 1.1)** are shipped in `vendor/fonts/`. The OFL allows bundling them
+  alongside software under any license, as long as the license travels with them.
 - **Playwright (Apache 2.0)** is a development tool only; it isn't part of what players get.
 
 ## 3. Our goals, and one thing to know up front

@@ -66,7 +66,7 @@ This material is based upon work supported by the National Science Foundation un
 
 ## License
 
-License: to be determined. The options are compared in [docs/LICENSING-OPTIONS.md](docs/LICENSING-OPTIONS.md).
+Not yet licensed. All rights reserved while the license is being finalized.
 
 ## Contact
 

@@ -106,8 +106,8 @@ Questions for the research team to consider, before choosing a content license:
   its own terms or attribution? Tools such as **Local Contexts** Traditional Knowledge (TK)
   and Biocultural (BC) Labels and Notices exist for this; whether to use them is a decision for
   the communities and the research team.
-- How should **community contributors be credited** (CONTRIBUTORS.md currently says
-  `[TO BE WRITTEN WITH TODD]`)?
+- How should **community contributors be credited**? (CONTRIBUTORS.md doesn't list community
+  partners yet.)
 
 ## 7. Funder and university requirements
 

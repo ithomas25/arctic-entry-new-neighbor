@@ -57,7 +57,7 @@ The New Neighbor is part of **Co-Designing Arctic Entryways**, an NSF-funded res
 - **Curtis Trueblood**: Design & development
 - **Todd Nicewonger**: Project supervisor
 
-Community partners and collaborators: `[TO BE WRITTEN WITH TODD]`. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+More in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 Outside software and fonts are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 

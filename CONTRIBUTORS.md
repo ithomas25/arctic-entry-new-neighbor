@@ -13,13 +13,6 @@ who did what. Please keep it up to date.
 
 - **Todd Nicewonger**: Project supervisor
 
-## Community partners and collaborators
-
-`[TO BE WRITTEN WITH TODD]`
-
-<!-- How community members and partners are named (or not named) is for the community and
-     the research team to decide. Leave this section for that conversation. -->
-
 ## AI assistance
 
 `[Ask us whether to note that the code was developed with Anthropic's Claude.]`

@@ -48,7 +48,6 @@ Then open the address it prints (usually <http://localhost:3000>). `npx serve .`
 
 The New Neighbor is part of **Co-Designing Arctic Entryways**, an NSF-funded research project at the [AK Design Collaboratory](https://akcollaboratory.org) that builds climate-planning tools *with* Alaska Native communities.
 
-- **Online edition:** an online, multi-device version (everyone on their own phone) is on Claude.ai: `[PLACEHOLDER: link]`. This repository is the **one-shared-device edition**.
 - **The first version:** *Four Households* now lives in its own repository, [`arctic-entry-four-households`](https://github.com/ithomas25/arctic-entry-four-households). `[TO VERIFY: link once that repository exists]`
 
 ## Credits

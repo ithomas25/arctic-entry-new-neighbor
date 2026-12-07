@@ -15,7 +15,7 @@ who did what. Please keep it up to date.
 
 ## AI assistance
 
-`[Ask us whether to note that the code was developed with Anthropic's Claude.]`
+Parts of the code were developed with the help of Anthropic's Claude.
 
 ## Funding
 

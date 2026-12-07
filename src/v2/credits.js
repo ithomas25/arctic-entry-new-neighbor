@@ -1,6 +1,5 @@
 // The New Neighbor: Credits & contact. Shown from the toolbar and at the end of the game,
 // and kept in one place so the landing page, the game and the offline file say the same thing.
-// Anything in [SQUARE BRACKETS] is still to be filled in by the project team.
 import { APA, BIBTEX } from './citation.js';
 export const REPO_URL = 'https://github.com/ithomas25/arctic-entry-new-neighbor';
 export const PROJECT_URL = 'https://akcollaboratory.org';

@@ -187,6 +187,7 @@ details summary { cursor: pointer; min-height: 32px; }
 
 #toast { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(150%); background: var(--ink); color: var(--paper); padding: .65rem 1rem; border-radius: 10px; max-width: min(92vw, 560px); transition: transform .2s ease; z-index: 60; }
 #toast.show { transform: translateX(-50%) translateY(0); }
+#toast:empty { display: none; } /* nothing to say yet: no dark strip at the bottom edge */
 dialog { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--sheet); color: var(--ink); max-width: min(560px, 92vw); padding: 1.1rem; }
 dialog::backdrop { background: rgba(20,20,20,.35); }
 
@@ -754,26 +755,6 @@ body.nb .delta.worse { color: var(--bad); }
 .vlegend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; border: 1px solid var(--line-strong); }
 .math summary { cursor: pointer; font-size: .9rem; }
 
-/* Feedback form */
-.fb-wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: .9rem; }
-.fb-wrap .panel + .panel { margin-top: 0; }
-.fb-sec { border-top: 4px solid var(--g2); padding-top: .6rem; }
-.fb-sec + .fb-sec { margin-top: 1rem; }
-.fb-q { border: 0; padding: 0; margin: .7rem 0; }
-.fb-q legend, .fb-text > span { margin-bottom: .35rem; display: block; }
-.fb-text { display: flex; flex-direction: column; }
-.fb-opts { display: grid; gap: .3rem; }
-.fb-opt { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; min-height: 40px; padding: .2rem .5rem; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); cursor: pointer; }
-.fb-opt:has(input:checked) { border-color: var(--g2); background: #E8F7F8; }
-.fb-opt input[type=radio], .fb-opt input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--g1); }
-.fb-more { flex: 1; min-width: 160px; min-height: 36px; padding: .25rem .5rem; }
-table.fb-grid { border-collapse: collapse; width: 100%; font-size: .9rem; }
-table.fb-grid th, table.fb-grid td { border: 1px solid var(--line); padding: .35rem .45rem; }
-table.fb-grid thead th { background: var(--chip); font-weight: 500; font-size: .8rem; }
-table.fb-grid tbody th { text-align: left; font-weight: 400; }
-table.fb-grid td { text-align: center; }
-table.fb-grid input { width: 20px; height: 20px; accent-color: var(--g1); }
-
 /* The helper bear */
 .bear { position: fixed; left: 12px; bottom: 12px; z-index: 60; display: flex; align-items: flex-end; gap: .4rem; max-width: min(380px, calc(100vw - 24px)); pointer-events: none; }
 .bear[hidden] { display: none; }
@@ -798,8 +779,7 @@ body.has-bear #screen { padding-bottom: 120px; }
 body.home-page .home-art.hero-neighbor { background: none; color: inherit; }
 .home-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .hero .hero-art { width: 100%; height: auto; max-height: 240px; border-radius: 14px; }
-.offline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 760px) { .offline-grid { grid-template-columns: 1fr; } }
+.offline-grid { grid-template-columns: 1fr; } /* one card (no online play): use the full width */
 .saved-note { margin-top: .6rem; padding: .6rem .8rem; border-radius: 10px; background: #E8F7F8; border: 1px solid var(--s2, #8CC6CE); font-size: .9rem; }
 .saved-note button { margin-left: .3rem; }
 body.home-page .home-art.hero-art-box { background: none; display: block; border-radius: 10px; }
@@ -2735,7 +2715,7 @@ function rulesHTML() {
     <li><b>Place everything.</b> Each player picks a wall to unfold it beside the plan, then drags items onto the floor, the shelves and the hooks of their own room.</li>
     <li><b>Score.</b> Each room is scored. Volume score = | storage space − space used | + volume of what didn't fit. Space used is every fixture (full or empty) plus anything standing or hanging outside a fixture. Storage space is the room less the passage between the doors and the door swings. Closer to zero is better. Each goal fully placed earns 3 points; efficiency earns up to 10. An outside door facing into the storm costs 3 points, and a side-on one costs 1.</li>
   </ol>
-  <p class="hint">The host chooses which steps to play. The game fills in any step that's left out.</p>`;
+  <p class="hint">Before the game starts, you choose which steps to play. The game fills in any step that's left out.</p>`;
 }
 
 // The small "?" on the drawing: what this view is and how to use it.
@@ -2788,7 +2768,7 @@ const IDLE_MS = 40000; // long enough to read and think, short enough to catch s
 const TALK = {
   landing: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. To start, pick how you\'ll play.',
     'Playing together in one room? "One computer" is the easiest way to begin.', ...(window.claude ? ['If everyone has a phone, the new neighbor hosts and everyone else joins with a code.'] : [])],
-  landingOffline: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. Press "Start a game" and pass this device around.',
+  landingOffline: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. Press "Play together" and pass this device around.',
     'Everything you need is in this one file. No internet needed!'],
   host: ['You\'re the new neighbor, so you host. Press "Make a game code", then share the four letters with your community so they can come over.',
     'Type your name first, so everyone knows who just moved in.'],
@@ -2923,35 +2903,34 @@ return { APA, BIBTEX };
 const __m_src_v2_credits_js = (() => {
 // The New Neighbor: Credits & contact. Shown from the toolbar and at the end of the game,
 // and kept in one place so the landing page, the game and the offline file say the same thing.
-// Anything in [SQUARE BRACKETS] is still to be filled in by the project team.
 const { APA, BIBTEX } = __m_src_v2_citation_js;
 const REPO_URL = 'https://github.com/ithomas25/arctic-entry-new-neighbor';
 const PROJECT_URL = 'https://akcollaboratory.org';
 
 const PEOPLE = [
-  { name: 'Isabella Thomas', role: 'Design & development', note: '[title / affiliation]' },
-  { name: 'Curtis Trueblood', role: 'Design & development', note: '[title / affiliation]' },
-  { name: 'Todd Nicewonger', role: 'Project supervisor', note: '[title / affiliation]' },
+  { name: 'Isabella Thomas', role: 'Design & development' },
+  { name: 'Curtis Trueblood', role: 'Design & development' },
+  { name: 'Todd Nicewonger', role: 'Project supervisor' },
 ];
 
-const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. [NSF AWARD #]. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
+const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. GR1172. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
 
-const CONTACT = '[PROJECT CONTACT]';
+const CONTACT_URL = 'https://www.akcollaboratory.org/about-us';
 
 const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 
 function creditsHTML() {
   return `<h2>Credits &amp; contact</h2>
     <h3>Made by</h3>
-    <ul class="credit-people">${PEOPLE.map((p) => `<li><b>${p.name}</b>: ${p.role}, ${p.note}</li>`).join('')}</ul>
-    <h3>Community partners and collaborators</h3>
-    <p>[TO BE WRITTEN WITH TODD]</p>
+    <ul class="credit-people">${PEOPLE.map((p) => `<li><b>${p.name}</b>: ${p.role}</li>`).join('')}</ul>
     <h3>The project</h3>
     <p>The New Neighbor is part of <b>Co-Designing Arctic Entryways</b>, a research project at the ${link(PROJECT_URL, 'AK Design Collaboratory')}.</p>
+    <h3>AI assistance</h3>
+    <p>Parts of the code were developed with the help of Anthropic's Claude.</p>
     <h3>Funding</h3>
     <p class="small">${FUNDING}</p>
     <h3>Contact</h3>
-    <p>${CONTACT}</p>
+    <p>Reach the project team through the AK Design Collaboratory: ${link(CONTACT_URL, 'akcollaboratory.org/about-us')}.</p>
     <h3>Source</h3>
     <p>The game's code and content are on GitHub: ${link(REPO_URL, 'arctic-entry-new-neighbor')}.</p>
     <h3>How to cite</h3>
@@ -2987,7 +2966,7 @@ document.addEventListener('click', (e) => {
   if (!navigator.clipboard) done('Select and copy the text below');
 });
 
-return { REPO_URL, PROJECT_URL, PEOPLE, FUNDING, CONTACT, creditsHTML, showCredits, footerHTML };
+return { REPO_URL, PROJECT_URL, PEOPLE, FUNDING, CONTACT_URL, creditsHTML, showCredits, footerHTML };
 })();
 // ---- src/v2/art.js
 const __m_src_v2_art_js = (() => {
@@ -3058,45 +3037,8 @@ function boxesHero(bg, cls, label) {
   return frame(body, STACK.flatMap(cornersOf), bg, cls, label, { pad: 1.4 });
 }
 const neighborHero = (cls = 'home-art') => boxesHero('#D7E4F4', `${cls} hero-art-box`, 'A stack of moving boxes');
-const offlineHero = (cls = 'home-art') => boxesHero('#F6E3CF', `${cls} hero-art-box`, 'A stack of moving boxes');
 
-// ---------- an arctic entry, like the game's 3D view, standing still ----------
-function householdsHero(cls = 'home-art') {
-  const W = 13, D = 8, H = 7, T = 0.3;
-  const wall = { top: '#FAF8F3', right: '#FAF8F3', left: '#FAF8F3' };
-  const fix = { top: '#fff', right: '#F6F5F2', left: '#ECEAE5' };
-  let s = '';
-  // floor and its grid
-  s += poly([[0, 0, 0], [W, 0, 0], [W, D, 0], [0, D, 0]], 'fill="#DCEBF0" stroke="#9FB9C2" stroke-width=".04"');
-  for (let i = 1; i < W; i++) s += line([i, 0, 0], [i, D, 0], 'stroke="#BFD6DE" stroke-width=".03"');
-  for (let j = 1; j < D; j++) s += line([0, j, 0], [W, j, 0], 'stroke="#BFD6DE" stroke-width=".03"');
-  // back walls: along y = 0 (with a window) and along x = 0 (with the outside door)
-  s += box({ x: 0, y: -T, z: 0, w: W, d: T, h: H }, { ...wall, opacity: 0.55 });
-  s += box({ x: -T, y: -T, z: 0, w: T, d: D + T, h: H }, { ...wall, opacity: 0.55 });
-  // window outline on the back wall, door outline on the left wall
-  s += poly([[W - 4, 0, 3.2], [W - 1.6, 0, 3.2], [W - 1.6, 0, 5.8], [W - 4, 0, 5.8]], `fill="#E3EEF7" stroke="${INK}" stroke-width=".05"`);
-  s += line([W - 2.8, 0, 3.2], [W - 2.8, 0, 5.8], 'stroke-width=".03"');
-  s += poly([[0, 3, 0], [0, 5.8, 0], [0, 5.8, 6.6], [0, 3, 6.6]], `fill="#fff" stroke="${INK}" stroke-width=".05"`);
-  // fixtures, back to front: shelving against the back wall, a counter, a freezer, floating shelves, a bench
-  const shelves = { x: 0.2, y: 0, z: 0, w: 3, d: 1.4, h: 6 };
-  s += box({ ...shelves, w: 0.1 }, fix) + box({ ...shelves, x: 3.1, w: 0.1 }, fix);
-  for (const zz of [0.3, 2.3, 4.2, 5.92]) s += box({ x: 0.2, y: 0, z: zz, w: 3, d: 1.4, h: 0.08 }, fix);
-  const counter = { x: 3.8, y: 0, z: 2.85, w: 4, d: 2, h: 0.15 };
-  for (const [lx, ly] of [[3.8, 0], [7.65, 0], [3.8, 1.85], [7.65, 1.85]]) s += box({ x: lx, y: ly, z: 0, w: 0.15, d: 0.15, h: 2.85 }, fix);
-  s += box(counter, fix);
-  s += box({ x: 4.2, y: 0, z: 5.9, w: 3.6, d: 1, h: 0.15 }, fix); // floating shelf over the counter
-  s += box({ x: 0, y: 6, z: 5.6, w: 1, d: 1.8, h: 0.15 }, fix); // floating shelf on the left wall
-  s += box({ x: 0, y: 1.6, z: 0, w: 1.5, d: 1.2, h: 1.4 }, fix); // a bench by the door
-  s += box({ x: W - 3.8, y: D - 2.6, z: 0, w: 3.8, d: 2.6, h: 3 }, { top: '#F3F7FB', right: '#EAF1F7', left: '#E1EAF2' }); // chest freezer
-  s += line([W - 3.8, D, 2.6], [W, D, 2.6], 'stroke-width=".035"') + line([W, D - 2.6, 2.6], [W, D, 2.6], 'stroke-width=".035"');
-  // front walls, nearly see-through, so the room reads as a box
-  s += box({ x: W, y: -T, z: 0, w: T, d: D + T, h: H }, { ...wall, opacity: 0.18 });
-  s += box({ x: -T, y: D, z: 0, w: W + 2 * T, d: T, h: H }, { ...wall, opacity: 0.18 });
-  const corners = [[-T, -T, H], [W + T, D + T, 0], [W + T, -T, H], [-T, D + T, 0], [-T, -T, 0], [W + T, D + T, H]];
-  return frame(s, corners, '#F3EEE7', `${cls} hero-art-box`, 'An arctic entry drawn in 3D, with shelves, a counter and a freezer', { pad: 0.8 });
-}
-
-return { neighborHero, offlineHero, householdsHero };
+return { neighborHero };
 })();
 // ---- src/v2/term.js
 const __m_src_v2_term_js = (() => {

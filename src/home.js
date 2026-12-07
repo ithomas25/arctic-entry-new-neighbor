@@ -38,7 +38,7 @@ function home() {
     </header>
 
     <section class="landing-facts">
-      <div class="panel"><h3>Who it's for</h3><p>A group of 2 to 6 people around one laptop, tablet or big screen, or one person on their own. [PLACEHOLDER: the communities, groups and settings the game is made with and for]</p></div>
+      <div class="panel"><h3>Who it's for</h3><p>A group of 2 to 6 people around one laptop, tablet or big screen, or one person on their own.</p></div>
       <div class="panel"><h3>Time</h3><p>About 45 minutes. Short on time? Leave steps out at the start; the game fills them in.</p></div>
       <div class="panel"><h3>What you need</h3><p>One device with a web browser. No accounts and no sign-up. No internet either, with the offline file.</p></div>
     </section>

@@ -1,5 +1,7 @@
 # Publishing prompt
 
+> **Archived record:** this is the original prompt, kept as written. The `[PLACEHOLDER]`-style notes below have since been answered and aren't open items.
+
 The instructions given to Claude Code to prepare this repository for publishing, saved as
 written (task 11 asked for this). A later reply also said: fix the separate word-freeze bug as
 part of task 4, and remove the "where are you playing" field.

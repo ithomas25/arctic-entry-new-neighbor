@@ -10,8 +10,8 @@
   session storage, cleared when the tab closes). Nothing typed in the game is saved or sent.
 - The feedback form and the spreadsheet download from the original export were **removed**, so
   the game no longer produces files of player responses.
-- The web version loads three.js from jsDelivr and the fonts from Google Fonts, so those services
-  see the visitor's IP address, as with any website. The offline file loads nothing.
+- The web version serves three.js and the fonts from its own site, so no outside service (CDN
+  or font host) sees who is playing. The offline file loads nothing.
 
 ## What must never be committed
 

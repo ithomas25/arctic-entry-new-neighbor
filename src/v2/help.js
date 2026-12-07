@@ -115,7 +115,7 @@ export function rulesHTML() {
     <li><b>Place everything.</b> Each player picks a wall to unfold it beside the plan, then drags items onto the floor, the shelves and the hooks of their own room.</li>
     <li><b>Score.</b> Each room is scored. Volume score = | storage space − space used | + volume of what didn't fit. Space used is every fixture (full or empty) plus anything standing or hanging outside a fixture. Storage space is the room less the passage between the doors and the door swings. Closer to zero is better. Each goal fully placed earns 3 points; efficiency earns up to 10. An outside door facing into the storm costs 3 points, and a side-on one costs 1.</li>
   </ol>
-  <p class="hint">The host chooses which steps to play. The game fills in any step that's left out.</p>`;
+  <p class="hint">Before the game starts, you choose which steps to play. The game fills in any step that's left out.</p>`;
 }
 
 // The small "?" on the drawing: what this view is and how to use it.

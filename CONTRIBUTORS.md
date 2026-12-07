@@ -6,27 +6,20 @@ who did what. Please keep it up to date.
 
 ## Design and development
 
-- **Isabella Thomas**: Design & development, `[title / affiliation]`
-- **Curtis Trueblood**: Design & development, `[title / affiliation]`
+- **Isabella Thomas**: Design & development
+- **Curtis Trueblood**: Design & development
 
 ## Supervision
 
-- **Todd Nicewonger**: Project supervisor, `[title / affiliation]`
-
-## Community partners and collaborators
-
-`[TO BE WRITTEN WITH TODD]`
-
-<!-- How community members and partners are named (or not named) is for the community and
-     the research team to decide. Leave this section for that conversation. -->
+- **Todd Nicewonger**: Project supervisor
 
 ## AI assistance
 
-`[Ask us whether to note that the code was developed with Anthropic's Claude.]`
+Parts of the code were developed with the help of Anthropic's Claude.
 
 ## Funding
 
 This material is based upon work supported by the National Science Foundation under Award
-No. `[NSF AWARD #]`. Any opinions, findings, and conclusions or recommendations expressed in
+No. GR1172. Any opinions, findings, and conclusions or recommendations expressed in
 this material are those of the author(s) and do not necessarily reflect the views of the
 National Science Foundation.

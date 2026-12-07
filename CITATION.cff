@@ -4,7 +4,6 @@
 # Still to fill in (left out, not blank, because GitHub rejects a placeholder in these fields):
 #   license: [TBD]   add the SPDX id once decided, e.g. "AGPL-3.0-only" or "Apache-2.0"
 #   doi:             add once a DOI is minted (e.g. through Zenodo)
-#   affiliation:     add under each author: "[title / affiliation]"
 cff-version: 1.2.0
 message: "If you use this work in your research, please cite it as below."
 type: software

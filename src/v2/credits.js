@@ -1,34 +1,33 @@
 // The New Neighbor: Credits & contact. Shown from the toolbar and at the end of the game,
 // and kept in one place so the landing page, the game and the offline file say the same thing.
-// Anything in [SQUARE BRACKETS] is still to be filled in by the project team.
 import { APA, BIBTEX } from './citation.js';
 export const REPO_URL = 'https://github.com/ithomas25/arctic-entry-new-neighbor';
 export const PROJECT_URL = 'https://akcollaboratory.org';
 
 export const PEOPLE = [
-  { name: 'Isabella Thomas', role: 'Design & development', note: '[title / affiliation]' },
-  { name: 'Curtis Trueblood', role: 'Design & development', note: '[title / affiliation]' },
-  { name: 'Todd Nicewonger', role: 'Project supervisor', note: '[title / affiliation]' },
+  { name: 'Isabella Thomas', role: 'Design & development' },
+  { name: 'Curtis Trueblood', role: 'Design & development' },
+  { name: 'Todd Nicewonger', role: 'Project supervisor' },
 ];
 
-export const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. [NSF AWARD #]. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
+export const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. GR1172. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
 
-export const CONTACT = '[PROJECT CONTACT]';
+export const CONTACT_URL = 'https://www.akcollaboratory.org/about-us';
 
 const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 
 export function creditsHTML() {
   return `<h2>Credits &amp; contact</h2>
     <h3>Made by</h3>
-    <ul class="credit-people">${PEOPLE.map((p) => `<li><b>${p.name}</b>: ${p.role}, ${p.note}</li>`).join('')}</ul>
-    <h3>Community partners and collaborators</h3>
-    <p>[TO BE WRITTEN WITH TODD]</p>
+    <ul class="credit-people">${PEOPLE.map((p) => `<li><b>${p.name}</b>: ${p.role}</li>`).join('')}</ul>
     <h3>The project</h3>
     <p>The New Neighbor is part of <b>Co-Designing Arctic Entryways</b>, a research project at the ${link(PROJECT_URL, 'AK Design Collaboratory')}.</p>
+    <h3>AI assistance</h3>
+    <p>Parts of the code were developed with the help of Anthropic's Claude.</p>
     <h3>Funding</h3>
     <p class="small">${FUNDING}</p>
     <h3>Contact</h3>
-    <p>${CONTACT}</p>
+    <p>Reach the project team through the AK Design Collaboratory: ${link(CONTACT_URL, 'akcollaboratory.org/about-us')}.</p>
     <h3>Source</h3>
     <p>The game's code and content are on GitHub: ${link(REPO_URL, 'arctic-entry-new-neighbor')}.</p>
     <h3>How to cite</h3>

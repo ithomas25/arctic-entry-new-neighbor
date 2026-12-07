@@ -48,30 +48,29 @@ Then open the address it prints (usually <http://localhost:3000>). `npx serve .`
 
 The New Neighbor is part of **Co-Designing Arctic Entryways**, an NSF-funded research project at the [AK Design Collaboratory](https://akcollaboratory.org) that builds climate-planning tools *with* Alaska Native communities.
 
-- **Online edition:** an online, multi-device version (everyone on their own phone) is on Claude.ai: `[PLACEHOLDER: link]`. This repository is the **one-shared-device edition**.
-- **The first version:** *Four Households* now lives in its own repository, [`arctic-entry-four-households`](https://github.com/ithomas25/arctic-entry-four-households). `[TO VERIFY: link once that repository exists]`
+- **The first version:** *Four Households* now lives in its own repository, [`arctic-entry-four-households`](https://github.com/ithomas25/arctic-entry-four-households).
 
 ## Credits
 
-- **Isabella Thomas**: Design & development, `[title / affiliation]`
-- **Curtis Trueblood**: Design & development, `[title / affiliation]`
-- **Todd Nicewonger**: Project supervisor, `[title / affiliation]`
+- **Isabella Thomas**: Design & development
+- **Curtis Trueblood**: Design & development
+- **Todd Nicewonger**: Project supervisor
 
-Community partners and collaborators: `[TO BE WRITTEN WITH TODD]`. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+More in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 Outside software and fonts are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Funding
 
-This material is based upon work supported by the National Science Foundation under Award No. `[NSF AWARD #]`. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.
+This material is based upon work supported by the National Science Foundation under Award No. GR1172. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.
 
 ## License
 
-License: to be determined. The options are compared in [docs/LICENSING-OPTIONS.md](docs/LICENSING-OPTIONS.md).
+Not yet licensed. All rights reserved while the license is being finalized.
 
 ## Contact
 
-`[PROJECT CONTACT]`
+Reach the project team through the AK Design Collaboratory: <https://www.akcollaboratory.org/about-us>
 
 ## Data and privacy
 

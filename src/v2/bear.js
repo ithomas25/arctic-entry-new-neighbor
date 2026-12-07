@@ -7,7 +7,7 @@ const IDLE_MS = 40000; // long enough to read and think, short enough to catch s
 const TALK = {
   landing: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. To start, pick how you\'ll play.',
     'Playing together in one room? "One computer" is the easiest way to begin.', ...(window.claude ? ['If everyone has a phone, the new neighbor hosts and everyone else joins with a code.'] : [])],
-  landingOffline: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. Press "Start a game" and pass this device around.',
+  landingOffline: ['Hi, I\'m Bruno! A new neighbor is moving in from the south, and they\'ve never had an arctic entry. Let\'s help them get settled. Press "Play together" and pass this device around.',
     'Everything you need is in this one file. No internet needed!'],
   host: ['You\'re the new neighbor, so you host. Press "Make a game code", then share the four letters with your community so they can come over.',
     'Type your name first, so everyone knows who just moved in.'],

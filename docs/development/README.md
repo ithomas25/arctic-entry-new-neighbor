@@ -24,5 +24,7 @@ commit with a plain-language message.
   and `content/fixtures.json`. The landing page is `src/home.js`.
 - Keep changes small, and keep the wording and rules as they are unless the team decides
   otherwise with the communities.
+- three.js and the IBM Plex fonts are served from `vendor/`, not a CDN. If you upgrade three.js in
+  `package.json`, copy `node_modules/three/build/three.module.js` into `vendor/three/` as well.
 - After any change, run `npm run build:offline` and `npm run test:play`, and commit the rebuilt
   offline file. See the main [README](../../README.md#for-the-team-keeping-the-repository-up-to-date).

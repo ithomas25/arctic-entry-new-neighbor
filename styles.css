@@ -181,6 +181,7 @@ details summary { cursor: pointer; min-height: 32px; }
 
 #toast { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(150%); background: var(--ink); color: var(--paper); padding: .65rem 1rem; border-radius: 10px; max-width: min(92vw, 560px); transition: transform .2s ease; z-index: 60; }
 #toast.show { transform: translateX(-50%) translateY(0); }
+#toast:empty { display: none; } /* nothing to say yet: no dark strip at the bottom edge */
 dialog { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--sheet); color: var(--ink); max-width: min(560px, 92vw); padding: 1.1rem; }
 dialog::backdrop { background: rgba(20,20,20,.35); }
 

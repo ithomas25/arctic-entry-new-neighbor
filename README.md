@@ -71,7 +71,7 @@ License: to be determined. The options are compared in [docs/LICENSING-OPTIONS.m
 
 ## Contact
 
-`[PROJECT CONTACT]`
+Reach the project team through the AK Design Collaboratory: <https://www.akcollaboratory.org/about-us>
 
 ## Data and privacy
 

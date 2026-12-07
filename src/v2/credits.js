@@ -13,7 +13,7 @@ export const PEOPLE = [
 
 export const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. GR1172. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
 
-export const CONTACT = '[PROJECT CONTACT]';
+export const CONTACT_URL = 'https://www.akcollaboratory.org/about-us';
 
 const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 
@@ -28,7 +28,7 @@ export function creditsHTML() {
     <h3>Funding</h3>
     <p class="small">${FUNDING}</p>
     <h3>Contact</h3>
-    <p>${CONTACT}</p>
+    <p>Reach the project team through the AK Design Collaboratory: ${link(CONTACT_URL, 'akcollaboratory.org/about-us')}.</p>
     <h3>Source</h3>
     <p>The game's code and content are on GitHub: ${link(REPO_URL, 'arctic-entry-new-neighbor')}.</p>
     <h3>How to cite</h3>

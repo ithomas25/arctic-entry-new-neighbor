@@ -799,8 +799,7 @@ body.has-bear #screen { padding-bottom: 120px; }
 body.home-page .home-art.hero-neighbor { background: none; color: inherit; }
 .home-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .hero .hero-art { width: 100%; height: auto; max-height: 240px; border-radius: 14px; }
-.offline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 760px) { .offline-grid { grid-template-columns: 1fr; } }
+.offline-grid { grid-template-columns: 1fr; } /* one card (no online play): use the full width */
 .saved-note { margin-top: .6rem; padding: .6rem .8rem; border-radius: 10px; background: #E8F7F8; border: 1px solid var(--s2, #8CC6CE); font-size: .9rem; }
 .saved-note button { margin-left: .3rem; }
 body.home-page .home-art.hero-art-box { background: none; display: block; border-radius: 10px; }

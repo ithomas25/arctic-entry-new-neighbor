@@ -6,12 +6,12 @@ who did what. Please keep it up to date.
 
 ## Design and development
 
-- **Isabella Thomas**: Design & development, `[title / affiliation]`
-- **Curtis Trueblood**: Design & development, `[title / affiliation]`
+- **Isabella Thomas**: Design & development
+- **Curtis Trueblood**: Design & development
 
 ## Supervision
 
-- **Todd Nicewonger**: Project supervisor, `[title / affiliation]`
+- **Todd Nicewonger**: Project supervisor
 
 ## Community partners and collaborators
 

@@ -6,9 +6,9 @@ export const REPO_URL = 'https://github.com/ithomas25/arctic-entry-new-neighbor'
 export const PROJECT_URL = 'https://akcollaboratory.org';
 
 export const PEOPLE = [
-  { name: 'Isabella Thomas', role: 'Design & development', note: '[title / affiliation]' },
-  { name: 'Curtis Trueblood', role: 'Design & development', note: '[title / affiliation]' },
-  { name: 'Todd Nicewonger', role: 'Project supervisor', note: '[title / affiliation]' },
+  { name: 'Isabella Thomas', role: 'Design & development' },
+  { name: 'Curtis Trueblood', role: 'Design & development' },
+  { name: 'Todd Nicewonger', role: 'Project supervisor' },
 ];
 
 export const FUNDING = 'This material is based upon work supported by the National Science Foundation under Award No. [NSF AWARD #]. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.';
@@ -20,7 +20,7 @@ const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">$
 export function creditsHTML() {
   return `<h2>Credits &amp; contact</h2>
     <h3>Made by</h3>
-    <ul class="credit-people">${PEOPLE.map((p) => `<li><b>${p.name}</b>: ${p.role}, ${p.note}</li>`).join('')}</ul>
+    <ul class="credit-people">${PEOPLE.map((p) => `<li><b>${p.name}</b>: ${p.role}</li>`).join('')}</ul>
     <h3>Community partners and collaborators</h3>
     <p>[TO BE WRITTEN WITH TODD]</p>
     <h3>The project</h3>
